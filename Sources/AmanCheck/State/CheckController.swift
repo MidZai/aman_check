@@ -10,7 +10,7 @@ typealias Measurement = AmanCore.Measurement
 
 enum AppInfo {
     static let name = "Aman Check"
-    static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1.2"
+    static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1.3"
     /// Code source d'Aman Check.
     static let repositoryURL = URL(string: "https://github.com/MidZai/aman_check")!
     /// Aman Disk, l'outil frère (open source) pour aller plus loin sur le disque.
