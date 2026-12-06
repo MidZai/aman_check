@@ -146,11 +146,15 @@ public enum Level2Text {
     }
 
     /// Tous les textes du niveau 2, pour le test du lexique.
+    /// Découpé en morceaux typés : d'un seul tenant, Swift 6.2 n'arrive plus à typer l'expression à temps.
     public static var all: [String] {
-        [trustLevel2, verifiableReport, disclaimer, provesTitle, checkThisMacTitle, checkThisMac, pdfMatch,
-         stateValid(date: "{date}"), stateOld, stateReplaced, stateReplacedLink, stateWithdrawn, stateNotFound, stateErased,
-         listingText(date: "{date}", url: "{url}"), publishedAsIs(untested: 3, blockers: 1) ?? "", sentTitle, neverSentTitle,
-         sellerNameReminder, nothingSentWithoutConsent, footerCTA, linkPreview(model: "{model}", date: "{date}")]
-            + proves + doesNotProve + buyerChecks + sent + neverSent + PublishError.allCases.map(\.message)
+        let page: [String] = [trustLevel2, verifiableReport, disclaimer, provesTitle, checkThisMacTitle, checkThisMac, pdfMatch]
+        let states: [String] = [stateValid(date: "{date}"), stateOld, stateReplaced, stateReplacedLink, stateWithdrawn,
+                                stateNotFound, stateErased]
+        let publication: [String] = [listingText(date: "{date}", url: "{url}"), publishedAsIs(untested: 3, blockers: 1) ?? "",
+                                     sentTitle, neverSentTitle, sellerNameReminder, nothingSentWithoutConsent, footerCTA,
+                                     linkPreview(model: "{model}", date: "{date}")]
+        let lists: [[String]] = [proves, doesNotProve, buyerChecks, sent, neverSent, PublishError.allCases.map(\.message)]
+        return page + states + publication + lists.flatMap { $0 }
     }
 }
