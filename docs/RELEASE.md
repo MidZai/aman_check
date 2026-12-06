@@ -1,7 +1,7 @@
 # Aman Check — publier une version
 
 Deux chemins : la version **ad hoc** (celle d'aujourd'hui, sans compte Apple Developer) et la version **notarisée**
-(quand un Developer ID sera payé, 99 $/an — objectif Ko-fi). La signature ad hoc reste le comportement par défaut :
+(quand un Developer ID sera payé, 99 $/an). La signature ad hoc reste le comportement par défaut :
 rien ne change tant que les variables de notarisation ne sont pas fournies.
 
 ## 1. Préparer

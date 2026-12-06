@@ -12,7 +12,7 @@ In the logo SVGs the text is converted to outlines: no font to install.
 ## Folders
 - app-icon/: AppIcon.appiconset (drag into Assets.xcassets in Xcode), AppIcon.icns, SVG and 1024 px PNG on Apple's grid
 - logo/: full logo, light-background and dark-background versions (SVG + PNG @2x)
-- web/: favicon, website icons, square avatar for GitHub and Ko-fi
+- web/: favicon, website icons, square avatar for GitHub
 
 The gauge is fixed at 80% in all of these files.
 

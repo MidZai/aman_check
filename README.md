@@ -11,16 +11,10 @@ Locks, battery, SSD, sensors, configuration, then guided tests of the screen, ke
   <a href="https://github.com/MidZai/aman_check/releases/latest">
     <img src="https://img.shields.io/badge/Download_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="44">
   </a>
-  &nbsp;
-  <a href="https://ko-fi.com/midzai">
-    <img src="https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" height="44">
-  </a>
 </p>
 
-<p align="center"><b>Help get Aman Check signed by Apple.</b> The Apple Developer Program costs $99 a year. With it, the app can be signed and notarized, and macOS stops blocking it the first time. Donations on <a href="https://ko-fi.com/midzai">Ko-fi</a> go toward it first.</p>
-
 <p align="center">
-  <sub>Free and open source · macOS 13 or later · Apple Silicon and Intel · <a href="https://github.com/MidZai/aman_check/releases/latest">Latest version</a> · <a href="https://midzai.github.io/aman_check/">Website</a> · Sister project: <a href="https://github.com/MidZai/aman_disk">Aman Disk</a></sub>
+  <sub>Free and open source · macOS 13 or later · Apple Silicon and Intel · <a href="https://github.com/MidZai/aman_check/releases/latest">Latest version</a> · <a href="https://midzai.github.io/aman_check/">Website</a> · Sister project: <a href="https://github.com/MidZai/aman_disk">Aman Disk</a> · Made by <a href="https://veridisgo.com">Veridis Go</a></sub>
 </p>
 
 <p align="center">
@@ -80,7 +74,7 @@ Aman Check is deliberately careful with words, because a flattering report can c
 
 ## Privacy
 
-- **No network connection** at level 1. Aman Check never connects to the Internet by itself: no telemetry, no update check. The links in the app (GitHub, Ko-fi) open in your browser when you click them.
+- **No network connection** at level 1. Aman Check never connects to the Internet by itself: no telemetry, no update check. The links in the app (GitHub, Veridis Go) open in your browser when you click them.
 - **Nothing is changed** on the Mac being checked. The app only reads; the only files it writes are the reports you choose to save, a temporary copy of the PDF when you use Share, and its own preferences (language, display options). No administrator password is ever asked.
 - **Camera and microphone** are only used during the tests you start, and nothing is kept.
 - The optional online publication (see below) is not available in this version. When it is, it will only happen after an explicit click, and the screen before it lists exactly what will be sent.
@@ -175,13 +169,16 @@ The name has three meanings, and all of them fit:
 - In **Tolkien**'s world, Aman is the Blessed Realm, the land in the far West where the Valar live.
 - In **Arabic**, *amān* (أمان) means safety and security, and also peace of mind: the calm of knowing you are protected.
 
-## Support the project
+## Made by Veridis Go
 
-Aman Check is free and open source. If it helped you buy or sell a Mac with a clear head, you can support its development on Ko-fi.
+<a href="https://veridisgo.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Branding/Veridis-Go/veridisgo-logo-creme.svg">
+    <img alt="Veridis Go" src="Branding/Veridis-Go/veridisgo-logo-encre.svg" height="20">
+  </picture>
+</a>
 
-The first goal is the **Apple Developer Program** ($99 a year): with it, Aman Check can be signed and notarized by Apple, and macOS stops blocking it the first time it opens.
-
-<a href="https://ko-fi.com/midzai"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support on Ko-fi"></a>
+Aman Check is made by [Veridis Go](https://veridisgo.com), a software studio in Béjaïa. It is free and open source.
 
 ## License
 

@@ -2,6 +2,12 @@
 
 All notable changes to Aman Check are documented here.
 
+## Unreleased
+
+### Veridis Go
+- The Ko-fi button is gone. The bottom of the window now reads "Made by" with the Veridis Go logo, which opens veridisgo.com. The Help menu links to the studio's website instead of Ko-fi.
+- README and website: Ko-fi links and the GitHub Sponsor button removed; "Made by Veridis Go" added.
+
 ## 1.1.2 — 2026-10-19
 
 ### Battery
