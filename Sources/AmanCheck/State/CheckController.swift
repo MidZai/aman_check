@@ -13,8 +13,6 @@ enum AppInfo {
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.1.2"
     /// Code source d'Aman Check.
     static let repositoryURL = URL(string: "https://github.com/MidZai/aman_check")!
-    /// Page Ko-fi du projet (la même qu'Aman Disk).
-    static let supportURL = URL(string: "https://ko-fi.com/midzai")!
     /// Aman Disk, l'outil frère (open source) pour aller plus loin sur le disque.
     static let amanDiskURL = URL(string: "https://github.com/MidZai/aman_disk")!
 }

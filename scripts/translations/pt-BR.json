@@ -5,7 +5,6 @@
 "Export PDF Report…": "Exportar relatório em PDF…",
 "Publish the Report…": "Publicar o relatório…",
 "Export Diagnostic Data…": "Exportar dados de diagnóstico…",
-"Support Aman Check on Ko-fi…": "Apoiar o Aman Check no Ko-fi…",
 "Aman Check on GitHub (source code)…": "Aman Check no GitHub (código-fonte)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "Aman Disk no GitHub (testes aprofundados do disco)…",
 "Run the check again?": "Repetir a verificação?",
@@ -42,10 +41,6 @@
 "to check manually": "a verificar manualmente",
 "To check before buying a used Mac.": "A verificar antes de comprar um Mac usado.",
 "Advanced details": "Detalhes avançados",
-"Support Aman Check": "Apoiar o Aman Check",
-"Free & open source · Ko-fi": "Gratuito e de código aberto · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "Abre a página Ko-fi do projeto no navegador",
-"Support Aman Check on Ko-fi": "Apoiar o Aman Check no Ko-fi",
 "Go further on the disk: ": "Para ir mais longe no disco: ",
 " · free & open source": " · gratuito e de código aberto",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "O Aman Disk verifica a fundo a integridade e a velocidade de um disco (S.M.A.R.T., testes de desempenho). Abre o GitHub no navegador.",
@@ -781,5 +776,9 @@
 "Accessory: ": "Acessório: ",
 "Test the keyboard that comes with this Mac. ": "Teste o teclado vendido com este Mac. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "Teste o trackpad vendido com este Mac (um mouse não consegue fazer os gestos). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Valor mostrado pelo macOS (Ajustes do Sistema > Bateria). Leitura bruta da bateria: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Valor mostrado pelo macOS (Ajustes do Sistema > Bateria). Leitura bruta da bateria: {0} / {1} mAh = {2}%.",
+"Made by": "Feito por",
+"Made by Veridis Go": "Feito por Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, estúdio de software em Béjaïa. Abre veridisgo.com no navegador.",
+"Veridis Go Website…": "Site da Veridis Go…"
 }

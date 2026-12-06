@@ -90,16 +90,17 @@ struct AmanCheckApp: App {
                     ReportExporter.exportDiagnostic(controller.report)
                 }
             }
-            // Menu Aide, comme Aman Disk : soutien du projet et lien vers l'outil frère.
+            // Menu Aide, comme Aman Disk : code source, outil frère, et le studio qui fait l'app.
             CommandGroup(after: .help) {
-                Button(L("Support Aman Check on Ko-fi…", "Soutenir Aman Check sur Ko-fi…")) {
-                    NSWorkspace.shared.open(AppInfo.supportURL)
-                }
                 Button(L("Aman Check on GitHub (source code)…", "Aman Check sur GitHub (code source)…")) {
                     NSWorkspace.shared.open(AppInfo.repositoryURL)
                 }
                 Button(L("Aman Disk on GitHub (in-depth disk tests)…", "Aman Disk sur GitHub (tests approfondis du disque)…")) {
                     NSWorkspace.shared.open(AppInfo.amanDiskURL)
+                }
+                Divider()
+                Button(L("Veridis Go Website…", "Site de Veridis Go…")) {
+                    NSWorkspace.shared.open(VeridisGo.websiteURL)
                 }
             }
         }

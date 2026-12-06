@@ -5,7 +5,6 @@
 "Export PDF Report…": "Eksportuj raport PDF…",
 "Publish the Report…": "Opublikuj raport…",
 "Export Diagnostic Data…": "Eksportuj dane diagnostyczne…",
-"Support Aman Check on Ko-fi…": "Wesprzyj Aman Check na Ko-fi…",
 "Aman Check on GitHub (source code)…": "Aman Check na GitHubie (kod źródłowy)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "Aman Disk na GitHubie (dogłębne testy dysku)…",
 "Run the check again?": "Powtórzyć kontrolę?",
@@ -42,10 +41,6 @@
 "to check manually": "do sprawdzenia ręcznie",
 "To check before buying a used Mac.": "Do sprawdzenia przed zakupem używanego Maca.",
 "Advanced details": "Szczegóły zaawansowane",
-"Support Aman Check": "Wesprzyj Aman Check",
-"Free & open source · Ko-fi": "Darmowy i open source · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "Otwiera stronę Ko-fi projektu w przeglądarce",
-"Support Aman Check on Ko-fi": "Wesprzyj Aman Check na Ko-fi",
 "Go further on the disk: ": "Więcej o dysku: ",
 " · free & open source": " · darmowy i open source",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk dogłębnie sprawdza stan i szybkość dysku (S.M.A.R.T., testy wydajności). Otwiera GitHub w przeglądarce.",
@@ -781,5 +776,9 @@
 "Accessory: ": "Akcesorium: ",
 "Test the keyboard that comes with this Mac. ": "Przetestuj klawiaturę sprzedawaną z tym Macem. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "Przetestuj gładzik sprzedawany z tym Macem (mysz nie wykona gestów). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Wartość pokazywana przez macOS (Ustawienia systemowe > Bateria). Surowy odczyt baterii: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Wartość pokazywana przez macOS (Ustawienia systemowe > Bateria). Surowy odczyt baterii: {0} / {1} mAh = {2}%.",
+"Made by": "Stworzone przez",
+"Made by Veridis Go": "Stworzone przez Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, studio oprogramowania w Béjaïa. Otwiera veridisgo.com w przeglądarce.",
+"Veridis Go Website…": "Witryna Veridis Go…"
 }

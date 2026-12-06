@@ -5,7 +5,6 @@
 "Export PDF Report…": "Rapport exporteren als PDF…",
 "Publish the Report…": "Rapport publiceren…",
 "Export Diagnostic Data…": "Diagnosegegevens exporteren…",
-"Support Aman Check on Ko-fi…": "Steun Aman Check op Ko-fi…",
 "Aman Check on GitHub (source code)…": "Aman Check op GitHub (broncode)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "Aman Disk op GitHub (grondige schijftests)…",
 "Run the check again?": "Controle opnieuw uitvoeren?",
@@ -42,10 +41,6 @@
 "to check manually": "handmatig te controleren",
 "To check before buying a used Mac.": "Te controleren voordat je een tweedehands Mac koopt.",
 "Advanced details": "Geavanceerde details",
-"Support Aman Check": "Steun Aman Check",
-"Free & open source · Ko-fi": "Gratis & open source · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "Opent de Ko-fi-pagina van het project in je browser",
-"Support Aman Check on Ko-fi": "Steun Aman Check op Ko-fi",
 "Go further on the disk: ": "Verder gaan met de schijf: ",
 " · free & open source": " · gratis & open source",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk controleert de gezondheid en snelheid van een schijf grondig (S.M.A.R.T., benchmarks). Opent GitHub in je browser.",
@@ -781,5 +776,9 @@
 "Accessory: ": "Accessoire: ",
 "Test the keyboard that comes with this Mac. ": "Test het toetsenbord dat bij deze Mac wordt verkocht. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "Test het trackpad dat bij deze Mac wordt verkocht (een muis kan de gebaren niet maken). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Waarde getoond door macOS (Systeeminstellingen > Batterij). Ruwe meting van de batterij: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Waarde getoond door macOS (Systeeminstellingen > Batterij). Ruwe meting van de batterij: {0} / {1} mAh = {2}%.",
+"Made by": "Gemaakt door",
+"Made by Veridis Go": "Gemaakt door Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, softwarestudio in Béjaïa. Opent veridisgo.com in de browser.",
+"Veridis Go Website…": "Website van Veridis Go…"
 }

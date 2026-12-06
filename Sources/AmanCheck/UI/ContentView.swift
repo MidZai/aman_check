@@ -14,7 +14,7 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(min: AmanDesign.sidebarMin, ideal: AmanDesign.sidebarIdeal, max: AmanDesign.sidebarMax)
         } detail: {
             detail
-                // En bas à droite : Ko-fi (comme Aman Disk) ; à gauche, le lien vers Aman Disk.
+                // En bas : à gauche le lien vers Aman Disk, à droite la signature Veridis Go.
                 .safeAreaInset(edge: .bottom, spacing: 0) { ProjectFooter() }
                 .toolbar { toolbarContent }
                 .navigationTitle(AppInfo.name)

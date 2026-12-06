@@ -5,7 +5,6 @@
 "Export PDF Report…": "보고서를 PDF로 내보내기…",
 "Publish the Report…": "보고서 게시…",
 "Export Diagnostic Data…": "진단 데이터 내보내기…",
-"Support Aman Check on Ko-fi…": "Ko-fi에서 Aman Check 후원…",
 "Aman Check on GitHub (source code)…": "GitHub의 Aman Check (소스 코드)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "GitHub의 Aman Disk (심층 디스크 테스트)…",
 "Run the check again?": "점검을 다시 실행하시겠습니까?",
@@ -42,10 +41,6 @@
 "to check manually": "수동 확인 필요",
 "To check before buying a used Mac.": "중고 Mac을 구매하기 전에 확인할 사항.",
 "Advanced details": "고급 세부 정보",
-"Support Aman Check": "Aman Check 후원",
-"Free & open source · Ko-fi": "무료 · 오픈 소스 · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "프로젝트의 Ko-fi 페이지를 브라우저에서 엽니다",
-"Support Aman Check on Ko-fi": "Ko-fi에서 Aman Check 후원",
 "Go further on the disk: ": "디스크를 더 깊이 점검: ",
 " · free & open source": " · 무료 · 오픈 소스",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk는 디스크의 상태와 속도를 심층 점검합니다 (S.M.A.R.T., 벤치마크). GitHub를 브라우저에서 엽니다.",
@@ -781,5 +776,9 @@
 "Accessory: ": "액세서리: ",
 "Test the keyboard that comes with this Mac. ": "이 Mac과 함께 판매되는 키보드를 테스트합니다. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "이 Mac과 함께 판매되는 트랙패드를 테스트합니다(마우스로는 제스처를 할 수 없습니다). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS에 표시된 수치(시스템 설정 > 배터리). 배터리 원시 측정값: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS에 표시된 수치(시스템 설정 > 배터리). 배터리 원시 측정값: {0} / {1} mAh = {2}%.",
+"Made by": "제작",
+"Made by Veridis Go": "제작: Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, 베자이아의 소프트웨어 스튜디오. 브라우저에서 veridisgo.com을 엽니다.",
+"Veridis Go Website…": "Veridis Go 웹사이트…"
 }

@@ -8,8 +8,6 @@ public enum StringKey: String, CaseIterable, Hashable {
     case otherVolumes
     case diskImages
     case diskImage
-    case supportProject
-    case supportProjectHelp
     case scanningDisks
     case diskNotFound
     case volumeNotFound
@@ -267,14 +265,12 @@ public enum StringKey: String, CaseIterable, Hashable {
     
     // About
     case menuAbout
-    case menuSupport
     case menuDisk
     case menuShowDetails
     case menuShowRaw
     case menuLanguage
     case aboutOpenSource
     case aboutSourceCode
-    case aboutSupport
     case aboutAmanMeaning
     case aboutOffline
     case aboutInspiration

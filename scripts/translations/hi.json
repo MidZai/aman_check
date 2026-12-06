@@ -5,7 +5,6 @@
 "Export PDF Report…": "रिपोर्ट PDF में निर्यात करें…",
 "Publish the Report…": "रिपोर्ट प्रकाशित करें…",
 "Export Diagnostic Data…": "निदान डेटा निर्यात करें…",
-"Support Aman Check on Ko-fi…": "Ko-fi पर Aman Check का समर्थन करें…",
 "Aman Check on GitHub (source code)…": "GitHub पर Aman Check (सोर्स कोड)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "GitHub पर Aman Disk (डिस्क के गहन परीक्षण)…",
 "Run the check again?": "जाँच फिर से चलाएँ?",
@@ -42,10 +41,6 @@
 "to check manually": "हाथ से जाँचें",
 "To check before buying a used Mac.": "पुराना Mac खरीदने से पहले जाँचने योग्य बातें।",
 "Advanced details": "उन्नत विवरण",
-"Support Aman Check": "Aman Check का समर्थन करें",
-"Free & open source · Ko-fi": "मुफ़्त और ओपन सोर्स · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "प्रोजेक्ट का Ko-fi पेज आपके ब्राउज़र में खोलता है",
-"Support Aman Check on Ko-fi": "Ko-fi पर Aman Check का समर्थन करें",
 "Go further on the disk: ": "डिस्क की गहन जाँच: ",
 " · free & open source": " · मुफ़्त और ओपन सोर्स",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk डिस्क की सेहत और गति की गहन जाँच करता है (S.M.A.R.T., बेंचमार्क)। GitHub आपके ब्राउज़र में खोलता है।",
@@ -781,5 +776,9 @@
 "Accessory: ": "सहायक उपकरण: ",
 "Test the keyboard that comes with this Mac. ": "इस Mac के साथ बेचे जा रहे कीबोर्ड का परीक्षण करें। ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "इस Mac के साथ बेचे जा रहे ट्रैकपैड का परीक्षण करें (माउस ये जेस्चर नहीं कर सकता)। ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS द्वारा दिखाया गया आँकड़ा (सिस्टम सेटिंग्स > बैटरी)। बैटरी की कच्ची रीडिंग: {0} / {1} mAh = {2}%।"
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS द्वारा दिखाया गया आँकड़ा (सिस्टम सेटिंग्स > बैटरी)। बैटरी की कच्ची रीडिंग: {0} / {1} mAh = {2}%।",
+"Made by": "निर्माता",
+"Made by Veridis Go": "Veridis Go द्वारा निर्मित",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, बेजाया में एक सॉफ़्टवेयर स्टूडियो। veridisgo.com को आपके ब्राउज़र में खोलता है।",
+"Veridis Go Website…": "Veridis Go वेबसाइट…"
 }

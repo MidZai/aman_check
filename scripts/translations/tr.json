@@ -5,7 +5,6 @@
 "Export PDF Report…": "Raporu PDF Olarak Dışa Aktar…",
 "Publish the Report…": "Raporu Yayımla…",
 "Export Diagnostic Data…": "Tanı Verilerini Dışa Aktar…",
-"Support Aman Check on Ko-fi…": "Aman Check'i Ko-fi'de Destekle…",
 "Aman Check on GitHub (source code)…": "GitHub'da Aman Check (kaynak kodu)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "GitHub'da Aman Disk (ayrıntılı disk testleri)…",
 "Run the check again?": "Kontrol yeniden çalıştırılsın mı?",
@@ -42,10 +41,6 @@
 "to check manually": "elle kontrol edilmeli",
 "To check before buying a used Mac.": "İkinci el bir Mac almadan önce kontrol edilecekler.",
 "Advanced details": "Gelişmiş ayrıntılar",
-"Support Aman Check": "Aman Check'i Destekle",
-"Free & open source · Ko-fi": "Ücretsiz ve açık kaynak · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "Projenin Ko-fi sayfasını tarayıcınızda açar",
-"Support Aman Check on Ko-fi": "Aman Check'i Ko-fi'de destekle",
 "Go further on the disk: ": "Disk için daha fazlası: ",
 " · free & open source": " · ücretsiz ve açık kaynak",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk bir diskin sağlığını ve hızını ayrıntılı olarak kontrol eder (S.M.A.R.T., performans testleri). GitHub'ı tarayıcınızda açar.",
@@ -781,5 +776,9 @@
 "Accessory: ": "Aksesuar: ",
 "Test the keyboard that comes with this Mac. ": "Bu Mac ile birlikte satılan klavyeyi test edin. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "Bu Mac ile birlikte satılan izleme dörtgenini test edin (fare bu hareketleri yapamaz). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS'un gösterdiği değer (Sistem Ayarları > Pil). Pilin ham okuması: {0} / {1} mAh = %{2}."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS'un gösterdiği değer (Sistem Ayarları > Pil). Pilin ham okuması: {0} / {1} mAh = %{2}.",
+"Made by": "Geliştiren",
+"Made by Veridis Go": "Veridis Go tarafından geliştirildi",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, Béjaïa'da bir yazılım stüdyosu. veridisgo.com'u tarayıcınızda açar.",
+"Veridis Go Website…": "Veridis Go web sitesi…"
 }

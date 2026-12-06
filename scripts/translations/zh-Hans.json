@@ -5,7 +5,6 @@
 "Export PDF Report…": "导出 PDF 报告…",
 "Publish the Report…": "发布报告…",
 "Export Diagnostic Data…": "导出诊断数据…",
-"Support Aman Check on Ko-fi…": "在 Ko-fi 上支持 Aman Check…",
 "Aman Check on GitHub (source code)…": "GitHub 上的 Aman Check（源代码）…",
 "Aman Disk on GitHub (in-depth disk tests)…": "GitHub 上的 Aman Disk（深度磁盘测试）…",
 "Run the check again?": "重新检测？",
@@ -42,10 +41,6 @@
 "to check manually": "需手动检查",
 "To check before buying a used Mac.": "购买二手 Mac 前需检查的事项。",
 "Advanced details": "高级详情",
-"Support Aman Check": "支持 Aman Check",
-"Free & open source · Ko-fi": "免费开源 · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "在浏览器中打开项目的 Ko-fi 页面",
-"Support Aman Check on Ko-fi": "在 Ko-fi 上支持 Aman Check",
 "Go further on the disk: ": "深入检测磁盘：",
 " · free & open source": " · 免费开源",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk 深度检查磁盘的健康状况和速度（S.M.A.R.T.、基准测试）。在浏览器中打开 GitHub。",
@@ -781,5 +776,9 @@
 "Accessory: ": "配件：",
 "Test the keyboard that comes with this Mac. ": "测试随这台 Mac 出售的键盘。",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "测试随这台 Mac 出售的触控板（鼠标无法完成这些手势）。",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS 显示的数值（“系统设置”>“电池”）。电池原始读数：{0} / {1} mAh = {2}%。"
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOS 显示的数值（“系统设置”>“电池”）。电池原始读数：{0} / {1} mAh = {2}%。",
+"Made by": "开发",
+"Made by Veridis Go": "由 Veridis Go 开发",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go，位于贝贾亚的软件工作室。在浏览器中打开 veridisgo.com。",
+"Veridis Go Website…": "Veridis Go 网站…"
 }

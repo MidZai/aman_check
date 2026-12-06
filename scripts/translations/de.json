@@ -5,7 +5,6 @@
 "Export PDF Report…": "Bericht als PDF exportieren …",
 "Publish the Report…": "Bericht veröffentlichen …",
 "Export Diagnostic Data…": "Diagnosedaten exportieren …",
-"Support Aman Check on Ko-fi…": "Aman Check auf Ko-fi unterstützen …",
 "Aman Check on GitHub (source code)…": "Aman Check auf GitHub (Quellcode) …",
 "Aman Disk on GitHub (in-depth disk tests)…": "Aman Disk auf GitHub (ausführliche Festplattentests) …",
 "Run the check again?": "Prüfung erneut ausführen?",
@@ -42,10 +41,6 @@
 "to check manually": "manuell zu prüfen",
 "To check before buying a used Mac.": "Vor dem Kauf eines gebrauchten Mac zu prüfen.",
 "Advanced details": "Erweiterte Details",
-"Support Aman Check": "Aman Check unterstützen",
-"Free & open source · Ko-fi": "Kostenlos & Open Source · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "Öffnet die Ko-fi-Seite des Projekts im Browser",
-"Support Aman Check on Ko-fi": "Aman Check auf Ko-fi unterstützen",
 "Go further on the disk: ": "Mehr zur Festplatte: ",
 " · free & open source": " · kostenlos & Open Source",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Disk prüft Zustand und Geschwindigkeit einer Festplatte ausführlich (S.M.A.R.T., Benchmarks). Öffnet GitHub im Browser.",
@@ -781,5 +776,9 @@
 "Accessory: ": "Zubehör: ",
 "Test the keyboard that comes with this Mac. ": "Testen Sie die Tastatur, die mit diesem Mac verkauft wird. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "Testen Sie das Trackpad, das mit diesem Mac verkauft wird (eine Maus kann die Gesten nicht ausführen). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Von macOS angezeigter Wert (Systemeinstellungen > Batterie). Rohwert der Batterie: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "Von macOS angezeigter Wert (Systemeinstellungen > Batterie). Rohwert der Batterie: {0} / {1} mAh = {2}%.",
+"Made by": "Entwickelt von",
+"Made by Veridis Go": "Entwickelt von Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, Softwarestudio in Béjaïa. Öffnet veridisgo.com im Browser.",
+"Veridis Go Website…": "Website von Veridis Go …"
 }

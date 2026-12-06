@@ -5,7 +5,6 @@
 "Export PDF Report…": "تصدير التقرير بصيغة PDF…",
 "Publish the Report…": "نشر التقرير…",
 "Export Diagnostic Data…": "تصدير بيانات التشخيص…",
-"Support Aman Check on Ko-fi…": "دعم Aman Check على Ko-fi…",
 "Aman Check on GitHub (source code)…": "Aman Check على GitHub (الشيفرة المصدرية)…",
 "Aman Disk on GitHub (in-depth disk tests)…": "Aman Disk على GitHub (اختبارات معمّقة للقرص)…",
 "Run the check again?": "إعادة الفحص؟",
@@ -42,10 +41,6 @@
 "to check manually": "يُتحقق منه يدوياً",
 "To check before buying a used Mac.": "ما يجب التحقق منه قبل شراء Mac مستعمل.",
 "Advanced details": "تفاصيل متقدمة",
-"Support Aman Check": "دعم Aman Check",
-"Free & open source · Ko-fi": "مجاني ومفتوح المصدر · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "يفتح صفحة Ko-fi الخاصة بالمشروع في متصفحك",
-"Support Aman Check on Ko-fi": "دعم Aman Check على Ko-fi",
 "Go further on the disk: ": "للتعمق في فحص القرص: ",
 " · free & open source": " · مجاني ومفتوح المصدر",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "يفحص Aman Disk صحة القرص وسرعته بعمق (S.M.A.R.T.، اختبارات الأداء). يفتح GitHub في متصفحك.",
@@ -781,5 +776,9 @@
 "Accessory: ": "الملحق: ",
 "Test the keyboard that comes with this Mac. ": "اختبر لوحة المفاتيح التي تُباع مع هذا الـ Mac. ",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "اختبر لوحة التعقب التي تُباع مع هذا الـ Mac (لا تستطيع الفأرة أداء الإيماءات). ",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "الرقم الذي يعرضه macOS (إعدادات النظام > البطارية). القراءة الخام للبطارية: {0} / {1} mAh = {2}%."
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "الرقم الذي يعرضه macOS (إعدادات النظام > البطارية). القراءة الخام للبطارية: {0} / {1} mAh = {2}%.",
+"Made by": "من تطوير",
+"Made by Veridis Go": "من تطوير Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go، استوديو برمجيات في بجاية. يفتح veridisgo.com في متصفحك.",
+"Veridis Go Website…": "موقع Veridis Go…"
 }

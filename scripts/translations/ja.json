@@ -5,7 +5,6 @@
 "Export PDF Report…": "レポートをPDFで書き出す…",
 "Publish the Report…": "レポートを公開…",
 "Export Diagnostic Data…": "診断データを書き出す…",
-"Support Aman Check on Ko-fi…": "Ko-fiでAman Checkを支援…",
 "Aman Check on GitHub (source code)…": "GitHubのAman Check（ソースコード）…",
 "Aman Disk on GitHub (in-depth disk tests)…": "GitHubのAman Disk（ディスクの詳細テスト）…",
 "Run the check again?": "チェックをやり直しますか？",
@@ -42,10 +41,6 @@
 "to check manually": "手動確認が必要",
 "To check before buying a used Mac.": "中古Macを購入する前に確認すること。",
 "Advanced details": "詳細情報",
-"Support Aman Check": "Aman Checkを支援",
-"Free & open source · Ko-fi": "無料・オープンソース · Ko-fi",
-"Opens the project's Ko-fi page in your browser": "プロジェクトのKo-fiページをブラウザで開きます",
-"Support Aman Check on Ko-fi": "Ko-fiでAman Checkを支援",
 "Go further on the disk: ": "ディスクをさらに詳しく：",
 " · free & open source": " · 無料・オープンソース",
 "Aman Disk checks the health and speed of a disk in depth (S.M.A.R.T., benchmarks). Opens GitHub in your browser.": "Aman Diskはディスクの健康状態と速度を詳しくチェックします（S.M.A.R.T.、ベンチマーク）。GitHubをブラウザで開きます。",
@@ -781,5 +776,9 @@
 "Accessory: ": "アクセサリ：",
 "Test the keyboard that comes with this Mac. ": "このMacと一緒に販売されるキーボードをテストします。",
 "Test the trackpad that comes with this Mac (a mouse cannot do the gestures). ": "このMacと一緒に販売されるトラックパッドをテストします（マウスではジェスチャができません）。",
-"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOSが表示している値（システム設定 > バッテリー）。バッテリーの生の値：{0} / {1} mAh = {2}%。"
+"Figure shown by macOS (System Settings > Battery). Raw battery reading: {0} / {1} mAh = {2}%.": "macOSが表示している値（システム設定 > バッテリー）。バッテリーの生の値：{0} / {1} mAh = {2}%。",
+"Made by": "開発",
+"Made by Veridis Go": "開発：Veridis Go",
+"Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go（ベジャイアのソフトウェアスタジオ）。ブラウザで veridisgo.com を開きます。",
+"Veridis Go Website…": "Veridis Go の Web サイト…"
 }
