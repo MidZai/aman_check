@@ -2,6 +2,12 @@
 
 All notable changes to Aman Check are documented here.
 
+## Unreleased
+
+### Guided tests
+- "Run Again and Discard the Tests" now really discards them: the previous results stayed in the new report.
+- "Reset" asks for confirmation before erasing the results.
+
 ## 1.1.3 — 2026-12-06
 
 ### Veridis Go

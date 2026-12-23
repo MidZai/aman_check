@@ -66,7 +66,8 @@ final class CheckController: ObservableObject {
     @Published private(set) var steps: [AnalysisStep: StepState] = [:]
     @Published private(set) var profile: DeviceProfile
     @Published private(set) var measurements: [Measurement] = []
-    @Published private(set) var results: [TestID: TestResult] = [:]
+    /// Rapport et tests guidés du contrôle en cours (règles de relance et d'effacement : `InspectionSession`).
+    @Published private var session = InspectionSession()
     @Published private(set) var analyzedAt: Date?
     /// Aperçu affiché sur l'accueil, avant le contrôle (lectures instantanées).
     @Published private(set) var preview: [String] = []
@@ -75,10 +76,6 @@ final class CheckController: ObservableObject {
     @Published var singleTest: TestID?
     /// Demande de confirmation avant un nouveau contrôle qui effacerait des tests guidés déjà faits.
     @Published var rerunConfirmationShown = false
-
-    private var reportID = ConditionReport.makeID()
-    /// Début du dernier contrôle : les tests terminés avant n'appartiennent pas au rapport.
-    private var analysisStartedAt: Date?
 
     init() {
         let simulated = DeviceProfile.simulatedIdentifier()
@@ -91,6 +88,7 @@ final class CheckController: ObservableObject {
         }
     }
 
+    var results: [TestID: TestResult] { session.results }
     var plannedTests: [TestID] { TestID.applicable(to: profile) }
     /// Clavier et trackpad d'un Mac de bureau : testés seulement si la personne le veut.
     var accessoryTests: [TestID] { TestID.accessories(for: profile) }
@@ -105,9 +103,9 @@ final class CheckController: ObservableObject {
     }
 
     var report: ConditionReport {
-        let tests = TestResult.belonging(toAnalysisStartedAt: analysisStartedAt, Array(results.values))
+        let tests = session.reportedTests
         let reported = TestID.reported(for: profile, results: tests)
-        return ConditionReport(reportID: reportID, generatedAt: analyzedAt ?? Date(), appVersion: AppInfo.version, profile: profile,
+        return ConditionReport(reportID: session.reportID, generatedAt: analyzedAt ?? Date(), appVersion: AppInfo.version, profile: profile,
                         measurements: measurements,
                         tests: reported.compactMap { id in tests.first { $0.test == id } },
                         plannedTests: reported,
@@ -135,10 +133,9 @@ final class CheckController: ObservableObject {
         guard phase != .analyzing else { return }
         phase = .analyzing
         measurements = []
-        reportID = ConditionReport.makeID()
-        // Des tests guidés faits avant cette analyse ne disparaissent pas en silence : ils sont conservés et
-        // rattachés à ce contrôle (la confirmation de « Relancer » couvre le cas d'un nouveau contrôle).
-        analysisStartedAt = TestResult.analysisStart(keeping: Array(results.values), now: Date())
+        // Première analyse : les tests guidés déjà faits sont gardés. Relance : ils sont effacés, comme
+        // l'annonce la confirmation de « Relancer ».
+        session.beginAnalysis()
         steps = Dictionary(uniqueKeysWithValues: AnalysisStep.allCases.map { ($0, .pending) })
 
         // Identité (et lecture du SSD, dont la capacité fait partie de la configuration).
@@ -189,12 +186,12 @@ final class CheckController: ObservableObject {
     // MARK: Tests
 
     func record(_ result: TestResult) {
-        results[result.test] = result
+        session.record(result)
         DiagnosticLog.shared.log("test", "\(result.test.rawValue) → \(result.outcome.rawValue) : \(result.summary) \(result.details.joined(separator: " | "))")
     }
 
     func resetTests() {
-        results = [:]
+        session.resetTests()
     }
 
     // MARK: Détection matérielle

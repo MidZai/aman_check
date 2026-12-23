@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "Độ mòn ổ đĩa",
         "Enabled": "Đã bật",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "Mặc định bật trên mọi máy Mac. Nếu tắt, đó là dấu hiệu hệ thống đã bị can thiệp.",
+        "Erase all guided test results?": "Xóa tất cả kết quả kiểm tra có hướng dẫn?",
         "Esc: stop": "Esc: dừng",
         "Every key, one by one": "Từng phím một",
         "Expected on this model but not detected.": "Được mong đợi trên mẫu máy này nhưng không được phát hiện.",

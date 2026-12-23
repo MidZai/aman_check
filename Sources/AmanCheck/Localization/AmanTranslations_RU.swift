@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "Износ диска",
         "Enabled": "Включено",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "Включена по умолчанию на каждом Mac. Выключенная — признак вмешательства в систему.",
+        "Erase all guided test results?": "Стереть все результаты тестов с подсказками?",
         "Esc: stop": "Esc: остановить",
         "Every key, one by one": "Каждая клавиша по очереди",
         "Expected on this model but not detected.": "Ожидается в этой модели, но не обнаружено.",

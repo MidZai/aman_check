@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "Schijfslijtage",
         "Enabled": "Ingeschakeld",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "Standaard ingeschakeld op elke Mac. Uitgeschakeld is het een teken dat er aan het systeem is gesleuteld.",
+        "Erase all guided test results?": "Alle resultaten van de begeleide tests wissen?",
         "Esc: stop": "Esc: stoppen",
         "Every key, one by one": "Elke toets, één voor één",
         "Expected on this model but not detected.": "Verwacht op dit model, maar niet gedetecteerd.",

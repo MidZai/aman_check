@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "磁盘损耗",
         "Enabled": "已启用",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "所有 Mac 默认开启。若已关闭，说明系统被动过手脚。",
+        "Erase all guided test results?": "要清除所有引导测试的结果吗？",
         "Esc: stop": "Esc：停止",
         "Every key, one by one": "逐个按键",
         "Expected on this model but not detected.": "此型号应配备，但未检测到。",

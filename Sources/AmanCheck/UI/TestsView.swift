@@ -6,6 +6,7 @@ import DiskHealthCore
 /// Page « Tests guidés » : un test = une carte, lancement unitaire ou assistant pas à pas.
 struct TestsView: View {
     @EnvironmentObject var controller: CheckController
+    @State private var resetConfirmationShown = false
 
     var body: some View {
         let planned = controller.plannedTests
@@ -27,7 +28,12 @@ struct TestsView: View {
                             .monospacedDigit()
                         HStack {
                             if !controller.results.isEmpty {
-                                Button(L("Reset", "Réinitialiser")) { controller.resetTests() }
+                                Button(L("Reset", "Réinitialiser")) { resetConfirmationShown = true }
+                                    .confirmationDialog(L("Erase all guided test results?", "Effacer tous les résultats des tests guidés ?"),
+                                                        isPresented: $resetConfirmationShown, titleVisibility: .visible) {
+                                        Button(L("Reset", "Réinitialiser"), role: .destructive) { controller.resetTests() }
+                                        Button(L("Cancel", "Annuler"), role: .cancel) {}
+                                    }
                             }
                             Button(done == 0 ? L("Start Guided Tests", "Lancer les tests guidés") : L("Continue", "Continuer")) {
                                 controller.wizardStart = planned.first { controller.results[$0] == nil } ?? planned.first

@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "Sürücü aşınması",
         "Enabled": "Etkin",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "Her Mac'te varsayılan olarak etkindir. Kapalıysa sistemle oynandığının işaretidir.",
+        "Erase all guided test results?": "Tüm rehberli test sonuçları silinsin mi?",
         "Esc: stop": "Esc: durdur",
         "Every key, one by one": "Her tuş, tek tek",
         "Expected on this model but not detected.": "Bu modelde olması bekleniyor ancak algılanmadı.",

@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "Laufwerksverschleiß",
         "Enabled": "Aktiviert",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "Auf jedem Mac standardmäßig aktiviert. Ausgeschaltet ist sie ein Zeichen dafür, dass am System manipuliert wurde.",
+        "Erase all guided test results?": "Alle Ergebnisse der geführten Tests löschen?",
         "Esc: stop": "Esc: abbrechen",
         "Every key, one by one": "Jede Taste, eine nach der anderen",
         "Expected on this model but not detected.": "Bei diesem Modell erwartet, aber nicht erkannt.",

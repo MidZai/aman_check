@@ -175,6 +175,7 @@ extension AmanTranslations {
         "Drive wear": "ड्राइव का घिसाव",
         "Enabled": "सक्षम",
         "Enabled on every Mac by default. Turned off, it is a sign that the system has been tinkered with.": "हर Mac पर डिफ़ॉल्ट रूप से सक्षम। बंद होना सिस्टम से छेड़छाड़ का संकेत है।",
+        "Erase all guided test results?": "निर्देशित परीक्षणों के सभी परिणाम मिटाएँ?",
         "Esc: stop": "Esc: रोकें",
         "Every key, one by one": "हर कुंजी, एक-एक करके",
         "Expected on this model but not detected.": "इस मॉडल में अपेक्षित, लेकिन पता नहीं चला।",
