@@ -167,7 +167,7 @@ private struct MachineCard: View {
                 Text(controller.profile.model.map { "\($0.family) \($0.inches.map { "\($0)″" } ?? "")" } ?? controller.profile.modelIdentifier)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
-                Text(controller.profile.isSimulated ? L("Simulated profile", "Profil simulé") : (controller.profile.model?.yearText ?? controller.profile.modelIdentifier))
+                Text(controller.profile.isSimulated ? L("Simulated profile", "Profil simulé") : (controller.profile.model?.certainYear.map(String.init) ?? controller.profile.modelIdentifier))
                     .font(.caption)
                     .foregroundStyle(controller.profile.isSimulated ? Color.orange : Color.secondary)
                     .lineLimit(1)

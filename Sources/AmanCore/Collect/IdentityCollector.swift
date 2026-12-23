@@ -14,6 +14,21 @@ public enum IdentityCollector {
         await runInBackground { collectSync(profile: profile, storageCapacity: storageCapacity) }
     }
 
+    /// Année du modèle : établie, ou non disponible. Jamais deux années.
+    static func modelYearMeasurement(for profile: DeviceProfile, now: Date = Date()) -> Measurement {
+        guard let model = profile.model else {
+            return .unavailable(MetricID.modelYear, note: L("Model not recognized.", "Modèle non reconnu."))
+        }
+        guard let year = model.certainYear else {
+            return .unavailable(MetricID.modelYear, note: L("This model was sold under two years, and nothing on this Mac proves which one.",
+                                                            "Ce modèle a été vendu sous deux années, et rien sur ce Mac ne prouve laquelle."))
+        }
+        let proven = MacModelCatalog.model(for: profile.modelIdentifier)?.alsoYear != nil
+        return Measurement(id: MetricID.modelYear, value: .int(Int64(year)), status: .info, provenance: .derived,
+                           method: L("model table", "table des modèles") + (proven ? " + machdep.cpu.brand_string, IOPlatformSerialNumber" : ""),
+                           collectedAt: now, display: String(year))
+    }
+
     /// Version synchrone (Aman Legacy) : lance des commandes, à appeler hors du fil principal.
     public static func collectSync(profile: DeviceProfile, storageCapacity: Measurement) -> Output {
         let now = Date()
@@ -25,15 +40,13 @@ public enum IdentityCollector {
             result.append(Measurement(id: MetricID.modelName, value: .text(model.displayName), status: .info, provenance: .derived,
                                       method: "hw.model → " + L("model table", "table des modèles"), collectedAt: now,
                                       display: model.displayName))
-            result.append(Measurement(id: MetricID.modelYear, value: .int(Int64(model.year)), status: .info, provenance: .derived,
-                                      method: L("model table", "table des modèles"), collectedAt: now, display: model.yearText))
         } else {
             result.append(Measurement(id: MetricID.modelName, value: .text(profile.modelIdentifier), status: .info,
                                       method: "hw.model", collectedAt: now, display: profile.modelIdentifier,
                                       detail: L("Model not recognized", "Modèle non reconnu"),
                                       note: L("This model is not in Aman Check's table yet.", "Ce modèle n'est pas encore dans la table d'Aman Check.")))
-            result.append(.unavailable(MetricID.modelYear, note: L("Model not recognized.", "Modèle non reconnu.")))
         }
+        result.append(modelYearMeasurement(for: profile, now: now))
         result.append(Measurement(id: MetricID.modelIdentifier, value: .text(profile.modelIdentifier), status: .info,
                                   method: "sysctl hw.model", collectedAt: now, display: profile.modelIdentifier))
 

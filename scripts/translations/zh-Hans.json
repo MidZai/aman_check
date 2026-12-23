@@ -451,7 +451,6 @@
 "Nothing is sent without your consent.": "未经你同意不会发送任何内容。",
 "Check your Mac for free with Aman Check": "用 Aman Check 免费检测你的 Mac",
 "Condition report · {0} · checked on {1}": "状况报告 · {0} · 检测于 {1}",
-"{0} or {1}": "{0} 或 {1}",
 "{0}-inch": "{0} 英寸",
 "four Thunderbolt 3 ports": "四个雷雳 3 端口",
 "two Thunderbolt 3 ports": "两个雷雳 3 端口",
@@ -781,5 +780,6 @@
 "Made by Veridis Go": "由 Veridis Go 开发",
 "Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go，位于贝贾亚的软件工作室。在浏览器中打开 veridisgo.com。",
 "Veridis Go Website…": "Veridis Go 网站…",
-"Erase all guided test results?": "要清除所有引导测试的结果吗？"
+"Erase all guided test results?": "要清除所有引导测试的结果吗？",
+"This model was sold under two years, and nothing on this Mac proves which one.": "此型号曾以两个年份销售，这台 Mac 上没有任何信息能证明是哪一年。"
 }

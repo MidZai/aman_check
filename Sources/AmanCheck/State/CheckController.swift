@@ -200,6 +200,8 @@ final class CheckController: ObservableObject {
         var d = DeviceProfile.Detected()
         d.hasBattery = SystemReader.batteryProperties().map { ($0["BatteryInstalled"] as? Bool) ?? true } ?? false
         d.isAppleSilicon = SystemReader.isAppleSilicon
+        d.cpuBrand = SystemReader.sysctlString("machdep.cpu.brand_string")
+        d.serialNumber = SystemReader.serialNumber
         let cameras = AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera], mediaType: .video, position: .unspecified).devices
         d.hasBuiltInCamera = cameras.contains(where: CameraSession.isBuiltInCamera)
         let context = LAContext()

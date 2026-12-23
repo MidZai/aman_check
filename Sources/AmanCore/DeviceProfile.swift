@@ -96,22 +96,30 @@ public struct DeviceProfile: Codable, Sendable, Equatable {
         public var hasBiometrics: Bool?
         public var hasT2: Bool?
         public var isAppleSilicon: Bool?
+        /// Preuves de l'année du modèle (`ModelYear`). Elles ne sont pas gardées dans le profil ni dans le rapport.
+        public var cpuBrand: String?
+        public var serialNumber: String?
 
         public init(hasBattery: Bool? = nil, hasBuiltInCamera: Bool? = nil, hasBiometrics: Bool? = nil,
-                    hasT2: Bool? = nil, isAppleSilicon: Bool? = nil) {
+                    hasT2: Bool? = nil, isAppleSilicon: Bool? = nil,
+                    cpuBrand: String? = nil, serialNumber: String? = nil) {
             self.hasBattery = hasBattery
             self.hasBuiltInCamera = hasBuiltInCamera
             self.hasBiometrics = hasBiometrics
             self.hasT2 = hasT2
             self.isAppleSilicon = isAppleSilicon
+            self.cpuBrand = cpuBrand
+            self.serialNumber = serialNumber
         }
     }
 
     /// Profil à partir de l'identifiant (`hw.model`), du catalogue et des détections.
     /// Les détections l'emportent sur le catalogue quand elles existent (ex. Touch ID présent).
     public static func make(modelIdentifier: String, detected: Detected = Detected(), simulated: Bool = false) -> DeviceProfile {
-        let model = MacModelCatalog.model(for: modelIdentifier)
         let d = simulated ? Detected() : detected
+        let model = MacModelCatalog.model(for: modelIdentifier).map {
+            ModelYear.resolve($0, identifier: modelIdentifier, cpuBrand: d.cpuBrand, serial: d.serialNumber)
+        }
 
         let kind: MacKind = model?.kind ?? guessKind(modelIdentifier, hasBattery: d.hasBattery)
         let isLaptop = kind == .laptop

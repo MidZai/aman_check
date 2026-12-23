@@ -8,6 +8,11 @@ All notable changes to Aman Check are documented here.
 - "Run Again and Discard the Tests" now really discards them: the previous results stayed in the new report.
 - "Reset" asks for confirmation before erasing the results.
 
+### Model year
+- No more uncertain years such as "2018 or 2019". When a model was sold under two years, the year comes from the original processor and the manufacturing date in the serial number, both read on the Mac. If they do not prove it, no year is shown.
+- 15-inch MacBook Pro with Radeon Pro Vega: 2018 models were shown as 2019.
+- 21.5-inch iMac sold to schools in 2013: it was shown as 2012.
+
 ## 1.1.3 — 2026-12-06
 
 ### Veridis Go

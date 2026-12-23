@@ -451,7 +451,6 @@
 "Nothing is sent without your consent.": "आपकी सहमति के बिना कुछ नहीं भेजा जाता।",
 "Check your Mac for free with Aman Check": "Aman Check से अपना Mac मुफ़्त में जाँचें",
 "Condition report · {0} · checked on {1}": "स्थिति रिपोर्ट · {0} · {1} को जाँचा गया",
-"{0} or {1}": "{0} या {1}",
 "{0}-inch": "{0} इंच",
 "four Thunderbolt 3 ports": "चार Thunderbolt 3 पोर्ट",
 "two Thunderbolt 3 ports": "दो Thunderbolt 3 पोर्ट",
@@ -781,5 +780,6 @@
 "Made by Veridis Go": "Veridis Go द्वारा निर्मित",
 "Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, बेजाया में एक सॉफ़्टवेयर स्टूडियो। veridisgo.com को आपके ब्राउज़र में खोलता है।",
 "Veridis Go Website…": "Veridis Go वेबसाइट…",
-"Erase all guided test results?": "निर्देशित परीक्षणों के सभी परिणाम मिटाएँ?"
+"Erase all guided test results?": "निर्देशित परीक्षणों के सभी परिणाम मिटाएँ?",
+"This model was sold under two years, and nothing on this Mac proves which one.": "यह मॉडल दो अलग-अलग वर्षों के नाम से बेचा गया था, और इस Mac पर कुछ भी यह साबित नहीं करता कि कौन-सा वर्ष सही है।"
 }

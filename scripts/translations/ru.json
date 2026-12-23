@@ -451,7 +451,6 @@
 "Nothing is sent without your consent.": "Без вашего согласия ничего не отправляется.",
 "Check your Mac for free with Aman Check": "Проверьте свой Mac бесплатно с Aman Check",
 "Condition report · {0} · checked on {1}": "Отчёт о состоянии · {0} · проверено {1}",
-"{0} or {1}": "{0} или {1}",
 "{0}-inch": "{0} дюймов",
 "four Thunderbolt 3 ports": "четыре порта Thunderbolt 3",
 "two Thunderbolt 3 ports": "два порта Thunderbolt 3",
@@ -781,5 +780,6 @@
 "Made by Veridis Go": "Разработано Veridis Go",
 "Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go — студия разработки ПО в Беджае. Открывает veridisgo.com в браузере.",
 "Veridis Go Website…": "Сайт Veridis Go…",
-"Erase all guided test results?": "Стереть все результаты тестов с подсказками?"
+"Erase all guided test results?": "Стереть все результаты тестов с подсказками?",
+"This model was sold under two years, and nothing on this Mac proves which one.": "Эта модель продавалась под двумя годами, и ничто на этом Mac не доказывает, какой из них верный."
 }

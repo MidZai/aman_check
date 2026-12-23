@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import catalog from "../src/catalog.json";
+import { modelName, pack } from "../src/page/i18n";
 import { call, license, NOW, publish, reportBytes, setNow } from "./helpers";
 
 beforeEach(() => setNow(NOW));
@@ -146,5 +147,14 @@ describe("Page publique (§7)", () => {
     expect(keys.algorithm).toBe("Ed25519");
     expect(keys.keys[0].keyId).toBe("test1");
     expect(env.SIGNING_PUBLIC_KEYS).toContain(keys.keys[0].publicKey);
+  });
+});
+
+describe("Nom du modèle", () => {
+  it("n'affiche jamais une année incertaine", () => {
+    const model = { family: "MacBook Pro", inches: 15, year: 2018 };
+    expect(modelName({ ...model, alsoYear: 2019 }, "MacBookPro15,1", pack("fr"))).toBe("MacBook Pro (15 pouces)");
+    expect(modelName(model, "MacBookPro15,1", pack("fr"))).toBe("MacBook Pro (15 pouces, 2018)");
+    expect(modelName({ family: "Mac Pro", year: 2010, alsoYear: 2012 }, "MacPro5,1", pack("en"))).toBe("Mac Pro");
   });
 });

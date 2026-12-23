@@ -36,9 +36,9 @@ public struct MacModel: Codable, Sendable, Hashable {
     public let identifiers: [String]
     public let family: String           // « MacBook Pro » (nom commercial Apple, non traduit)
     public let inches: Int?
-    public let year: Int
-    /// Même identifiant vendu deux années de suite (MacBookPro15,1 : 2018 et 2019).
-    public let alsoYear: Int?
+    public internal(set) var year: Int
+    /// Même identifiant vendu sous deux années (MacBookPro15,1 : 2018 et 2019) et rien n'a tranché : voir `ModelYear`.
+    public internal(set) var alsoYear: Int?
     public let variant: String?         // « M1 Pro ou M1 Max », « quatre ports Thunderbolt 3 »…
     public let kind: MacKind
     public let chip: ChipFamily
@@ -62,10 +62,8 @@ public struct MacModel: Codable, Sendable, Hashable {
     /// Précision sur le dernier macOS quand il dépend de la configuration (Mac Pro 2010–2012 : carte graphique).
     public var lastMacOSNote: String? = nil
 
-    public var yearText: String {
-        guard let alsoYear else { return String(year) }
-        return L("\(year) or \(alsoYear)", "\(year) ou \(alsoYear)")
-    }
+    /// Année du modèle, seulement si elle est établie. On n'affiche jamais « 2018 ou 2019 ».
+    public var certainYear: Int? { alsoYear == nil ? year : nil }
 
     public var isLaptop: Bool { kind == .laptop }
     public var hasFunctionRow: Bool { isLaptop && !hasTouchBar }
@@ -75,8 +73,8 @@ public struct MacModel: Codable, Sendable, Hashable {
         var parts: [String] = []
         if let inches { parts.append(L("\(inches)-inch", "\(inches) pouces")) }
         if let variant { parts.append(variant) }
-        parts.append(yearText)
-        return "\(family) (\(parts.joined(separator: ", ")))"
+        if let certainYear { parts.append(String(certainYear)) }
+        return parts.isEmpty ? family : "\(family) (\(parts.joined(separator: ", ")))"
     }
 }
 
@@ -181,7 +179,7 @@ public enum MacModelCatalog {
 
         // MacBook Pro Intel (Touch Bar)
         laptop(["MacBookPro15,1"], "MacBook Pro", inches: 15, year: 2018, alsoYear: 2019, chip: .intelT2, touchBar: true, physicalEscape: false, ports: 4, lastMacOS: 15),
-        laptop(["MacBookPro15,3"], "MacBook Pro", inches: 15, year: 2019, chip: .intelT2, touchBar: true, physicalEscape: false, ports: 4, lastMacOS: 15),
+        laptop(["MacBookPro15,3"], "MacBook Pro", inches: 15, year: 2018, alsoYear: 2019, chip: .intelT2, touchBar: true, physicalEscape: false, ports: 4, lastMacOS: 15),
         laptop(["MacBookPro15,2"], "MacBook Pro", inches: 13, year: 2018, alsoYear: 2019, variant: L("four Thunderbolt 3 ports", "quatre ports Thunderbolt 3"), chip: .intelT2, touchBar: true, physicalEscape: false, ports: 4, lastMacOS: 15),
         laptop(["MacBookPro15,4"], "MacBook Pro", inches: 13, year: 2019, variant: L("two Thunderbolt 3 ports", "deux ports Thunderbolt 3"), chip: .intelT2, touchBar: true, physicalEscape: false, ports: 2, lastMacOS: 15),
         laptop(["MacBookPro16,1", "MacBookPro16,4"], "MacBook Pro", inches: 16, year: 2019, chip: .intelT2, touchBar: true, ports: 4, lastMacOS: 26),
@@ -304,7 +302,7 @@ public enum MacModelCatalog {
         desktop(["iMac11,3"], "iMac", kind: .iMac, inches: 27, year: 2010, chip: .intel, camera: true, lastMacOS: 10, minor: 13),
         desktop(["iMac12,1"], "iMac", kind: .iMac, year: 2011, variant: inch21, chip: .intel, camera: true, lastMacOS: 10, minor: 13),
         desktop(["iMac12,2"], "iMac", kind: .iMac, inches: 27, year: 2011, chip: .intel, camera: true, lastMacOS: 10, minor: 13),
-        desktop(["iMac13,1"], "iMac", kind: .iMac, year: 2012, variant: inch21, chip: .intel, camera: true, lastMacOS: 10, minor: 15),
+        desktop(["iMac13,1"], "iMac", kind: .iMac, year: 2012, alsoYear: 2013, variant: inch21, chip: .intel, camera: true, lastMacOS: 10, minor: 15),
         desktop(["iMac13,2"], "iMac", kind: .iMac, inches: 27, year: 2012, chip: .intel, camera: true, lastMacOS: 10, minor: 15),
         desktop(["iMac14,1"], "iMac", kind: .iMac, year: 2013, variant: inch21, chip: .intel, camera: true, lastMacOS: 10, minor: 15),
         desktop(["iMac14,2"], "iMac", kind: .iMac, inches: 27, year: 2013, chip: .intel, camera: true, lastMacOS: 10, minor: 15),

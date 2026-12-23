@@ -179,8 +179,9 @@ export function modelName(model: { family?: string; inches?: number | null; vari
   const parts: string[] = [];
   if (model.inches) parts.push(p.lang === "fr" ? `${model.inches} pouces` : `${model.inches}-inch`);
   if (model.variant) parts.push(model.variant);
-  parts.push(model.alsoYear ? `${model.year} ${p.lang === "fr" ? "ou" : "or"} ${model.alsoYear}` : String(model.year));
-  return `${model.family} (${parts.join(", ")})`;
+  // Deux années possibles et rien pour trancher : pas d'année plutôt qu'une supposition.
+  if (!model.alsoYear) parts.push(String(model.year));
+  return parts.length ? `${model.family} (${parts.join(", ")})` : model.family;
 }
 
 export function fill(template: string, values: Record<string, string>): string {

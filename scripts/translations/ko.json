@@ -451,7 +451,6 @@
 "Nothing is sent without your consent.": "동의 없이는 아무것도 전송되지 않습니다.",
 "Check your Mac for free with Aman Check": "Aman Check로 Mac을 무료로 점검하세요",
 "Condition report · {0} · checked on {1}": "상태 보고서 · {0} · {1}에 점검",
-"{0} or {1}": "{0} 또는 {1}",
 "{0}-inch": "{0}인치",
 "four Thunderbolt 3 ports": "Thunderbolt 3 포트 4개",
 "two Thunderbolt 3 ports": "Thunderbolt 3 포트 2개",
@@ -781,5 +780,6 @@
 "Made by Veridis Go": "제작: Veridis Go",
 "Veridis Go, software studio in Béjaïa. Opens veridisgo.com in your browser.": "Veridis Go, 베자이아의 소프트웨어 스튜디오. 브라우저에서 veridisgo.com을 엽니다.",
 "Veridis Go Website…": "Veridis Go 웹사이트…",
-"Erase all guided test results?": "모든 안내 테스트 결과를 지울까요?"
+"Erase all guided test results?": "모든 안내 테스트 결과를 지울까요?",
+"This model was sold under two years, and nothing on this Mac proves which one.": "이 모델은 두 연도로 판매되었으며, 이 Mac에는 어느 연도인지 입증할 정보가 없습니다."
 }
