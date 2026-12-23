@@ -7,6 +7,8 @@ All notable changes to Aman Check are documented here.
 ### Guided tests
 - "Run Again and Discard the Tests" now really discards them: the previous results stayed in the new report.
 - "Reset" asks for confirmation before erasing the results.
+- Touch Bar: the zones now fill the whole bar. The sound, brightness and Siri buttons covered the last ones; they are hidden during the test and come back after it.
+- Touch Bar: "Start Over" also turns the zones on the bar back to blue.
 
 ### Model year
 - No more uncertain years such as "2018 or 2019". When a model was sold under two years, the year comes from the original processor and the manufacturing date in the serial number, both read on the Mac. If they do not prove it, no year is shown.

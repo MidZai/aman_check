@@ -12,6 +12,7 @@ extension AmanTranslations {
         "1 publication left": "1 yayım hakkı kaldı",
         "1 test not done": "1 test yapılmadı",
         "10 numbered zones appear on the Touch Bar. Touch each one with a finger: it turns green, here and on the bar. Then test the right end with the volume button.": "Touch Bar'da 10 numaralı alan belirir. Her birine parmağınızla dokunun: burada ve çubukta yeşile döner. Sonra sağ ucu ses düğmesiyle sınayın.",
+        "12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 numaralı alan Touch Bar'ın tamamını kaplar. Her birine parmağınızla dokunun: burada ve çubukta yeşile döner. Ses, parlaklık ve Siri düğmeleri testten sonra geri gelir.",
         "21.5-inch": "21,5 inç",
         "21.5-inch, Retina 4K": "21,5 inç, Retina 4K",
         ": ": ": ",

@@ -12,6 +12,7 @@ extension AmanTranslations {
         "1 publication left": "게시 1회 남음",
         "1 test not done": "미완료 테스트 1개",
         "10 numbered zones appear on the Touch Bar. Touch each one with a finger: it turns green, here and on the bar. Then test the right end with the volume button.": "Touch Bar에 번호가 매겨진 10개 영역이 나타납니다. 손가락으로 하나씩 터치하면 여기와 Touch Bar에서 초록색으로 바뀝니다. 그다음 볼륨 버튼으로 오른쪽 끝을 테스트하세요.",
+        "12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "번호가 매겨진 12개 영역이 Touch Bar 전체를 채웁니다. 손가락으로 하나씩 터치하면 여기와 Touch Bar에서 초록색으로 바뀝니다. 테스트가 끝나면 사운드, 밝기, Siri 버튼이 다시 나타납니다.",
         "21.5-inch": "21.5형",
         "21.5-inch, Retina 4K": "21.5인치, Retina 4K",
         ": ": ": ",

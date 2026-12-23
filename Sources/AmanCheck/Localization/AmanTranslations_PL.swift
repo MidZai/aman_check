@@ -12,6 +12,7 @@ extension AmanTranslations {
         "1 publication left": "Pozostała 1 publikacja",
         "1 test not done": "1 test niewykonany",
         "10 numbered zones appear on the Touch Bar. Touch each one with a finger: it turns green, here and on the bar. Then test the right end with the volume button.": "Na pasku Touch Bar pojawi się 10 ponumerowanych pól. Dotknij każdego palcem: zmieni kolor na zielony tutaj i na pasku. Potem sprawdź prawy koniec przyciskiem głośności.",
+        "12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 ponumerowanych pól wypełnia cały pasek Touch Bar. Dotknij każdego palcem: zmieni kolor na zielony tutaj i na pasku. Przyciski dźwięku, jasności i Siri wrócą po teście.",
         "21.5-inch": "21,5 cala",
         "21.5-inch, Retina 4K": "21,5 cala, Retina 4K",
         ": ": ": ",
