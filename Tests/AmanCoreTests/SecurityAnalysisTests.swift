@@ -162,6 +162,20 @@ struct SecurityAnalysisTests {
         #expect(SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: No\nMDM enrollment: No\n", exitCode: 1).status == .manualRequired)
     }
 
+    @Test("MDM : une réponse qui commence par « No » sans être « No » n'est pas un non",
+          arguments: ["Not available", "None", "Not enrolled", "No answer", "Unknown", ""])
+    func mdmAnswerIsNotNo(_ answer: String) {
+        let both = SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: \(answer)\nMDM enrollment: \(answer)\n", exitCode: 0)
+        #expect(both.status == .manualRequired)
+        #expect(both.displayText == SecurityAnalysis.checkYourself)
+        #expect(both.value == nil)
+        // Une seule des deux réponses est claire : on ne conclut pas non plus.
+        #expect(SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: \(answer)\nMDM enrollment: No\n", exitCode: 0).status == .manualRequired)
+        #expect(SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: No\nMDM enrollment: \(answer)\n", exitCode: 0).status == .manualRequired)
+        // Un « Yes » reste un signal, même si l'autre réponse est illisible.
+        #expect(SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: \(answer)\nMDM enrollment: Yes\n", exitCode: 0).status == .problem)
+    }
+
     @Test("Mot de passe firmware : manuel sur Intel, sans objet sur puce Apple")
     func firmware() {
         #expect(SecurityAnalysis.firmwarePassword(chip: .intelT2).status == .manualRequired)

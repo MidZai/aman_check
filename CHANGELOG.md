@@ -15,6 +15,9 @@ All notable changes to Aman Check are documented here.
 - 15-inch MacBook Pro with Radeon Pro Vega: 2018 models were shown as 2019.
 - 21.5-inch iMac sold to schools in 2013: it was shown as 2012.
 
+### Security
+- Company management (MDM): only a clear "No" from macOS counts as a no. Any other answer starting with the same letters, such as "Not available", now asks for a manual check instead of "No signal detected".
+
 ## 1.1.3 — 2026-12-06
 
 ### Veridis Go

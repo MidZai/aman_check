@@ -172,7 +172,8 @@ public enum SecurityAnalysis {
                 guard trimmed.lowercased().hasPrefix(prefix.lowercased()) else { continue }
                 let rest = trimmed.dropFirst(prefix.count).trimmingCharacters(in: CharacterSet(charactersIn: ": ")).lowercased()
                 if rest.hasPrefix("yes") { return true }
-                if rest.hasPrefix("no") { return false }
+                // « No » exactement : « Not available » ou « None » commencent pareil et ne veulent pas dire non.
+                if rest == "no" { return false }
             }
             return nil
         }
