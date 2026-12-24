@@ -2,7 +2,7 @@
 
 All notable changes to Aman Check are documented here.
 
-## Unreleased
+## 1.1.4 — 2026-12-24
 
 ### Guided tests
 - "Run Again and Discard the Tests" now really discards them: the previous results stayed in the new report.
