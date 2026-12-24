@@ -363,6 +363,7 @@
 "Export as PDF…": "تصدير بصيغة PDF…",
 "Open in Preview to Print": "فتح في «معاينة» للطباعة",
 "Export as JSON…": "تصدير بصيغة JSON…",
+"The PDF is saved, but not its JSON copy.": "تم حفظ ملف PDF، ولكن لم تُحفظ نسخته بصيغة JSON.",
 "Serial no. ": "الرقم التسلسلي ",
 "Scan to view the full report": "امسح لعرض التقرير الكامل",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "قارن آخر 4 أحرف من الرقم التسلسلي بتلك الموجودة أسفل الـ Mac.",

@@ -363,6 +363,7 @@
 "Export as PDF…": "Xuất dạng PDF…",
 "Open in Preview to Print": "Mở trong Preview để in",
 "Export as JSON…": "Xuất dạng JSON…",
+"The PDF is saved, but not its JSON copy.": "Đã lưu PDF nhưng chưa lưu được bản sao JSON.",
 "Serial no. ": "Số sê-ri ",
 "Scan to view the full report": "Quét để xem báo cáo đầy đủ",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "So sánh 4 ký tự cuối của số sê-ri với số ở mặt dưới máy Mac.",

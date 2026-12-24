@@ -363,6 +363,7 @@
 "Export as PDF…": "輸出為 PDF…",
 "Open in Preview to Print": "在「預覽程式」中開啟以列印",
 "Export as JSON…": "輸出為 JSON…",
+"The PDF is saved, but not its JSON copy.": "PDF 已儲存，但其 JSON 副本未能儲存。",
 "Serial no. ": "序號 ",
 "Scan to view the full report": "掃描以檢視完整報告",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "將序號末 4 碼與 Mac 底部的序號核對。",

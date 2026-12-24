@@ -363,6 +363,7 @@
 "Export as PDF…": "PDF के रूप में निर्यात करें…",
 "Open in Preview to Print": "प्रिंट के लिए Preview में खोलें",
 "Export as JSON…": "JSON के रूप में निर्यात करें…",
+"The PDF is saved, but not its JSON copy.": "PDF सहेज लिया गया है, लेकिन उसकी JSON प्रति नहीं।",
 "Serial no. ": "सीरियल नं. ",
 "Scan to view the full report": "पूरी रिपोर्ट देखने के लिए स्कैन करें",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "सीरियल नंबर के अंतिम 4 अक्षरों की तुलना Mac के नीचे लिखे अक्षरों से करें।",

@@ -18,6 +18,10 @@ All notable changes to Aman Check are documented here.
 ### Security
 - Company management (MDM): only a clear "No" from macOS counts as a no. Any other answer starting with the same letters, such as "Not available", now asks for a manual check instead of "No signal detected".
 
+### Export
+- PDF export: if the JSON copy next to the PDF cannot be saved, the app says so and offers to save it elsewhere. It said nothing before.
+- PDF export: on a full disk, an incomplete PDF was saved without a warning. The app now shows the error.
+
 ## 1.1.3 — 2026-12-06
 
 ### Veridis Go

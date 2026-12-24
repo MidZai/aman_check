@@ -564,6 +564,7 @@ extension AmanTranslations {
         "The Bar Shows Nothing": "바에 아무것도 표시되지 않음",
         "The Mac did not react to the lid": "Mac이 덮개에 반응하지 않음",
         "The Mac's full serial number": "Mac의 전체 일련번호",
+        "The PDF is saved, but not its JSON copy.": "PDF는 저장되었지만 JSON 사본은 저장되지 않았습니다.",
         "The Sensor Does Not Respond": "센서가 반응하지 않음",
         "The Touch Bar has its own test, right after this one.": "Touch Bar는 이 테스트 바로 다음에 별도 테스트가 있습니다.",
         "The battery does not report its current capacity in mAh.": "배터리가 현재 용량(mAh)을 보고하지 않습니다.",

@@ -13,26 +13,28 @@ enum ReportExporter {
         let report = archive?.report ?? report
         guard let url = savePanel(name: fileName(report, ext: "pdf"), type: .pdf) else { return }
         do {
-            try writePDF(report, detailed: detailed, publication: archive?.publication, logo: logo, to: url)
+            let pdf = try pdfData(report, detailed: detailed, publication: archive?.publication, logo: logo)
+            var files = [url]
             // Archive locale à côté du PDF (spec §8.3) : le rapport, et le bloc `publication` s'il a été publié.
-            // Un fichier .json déjà présent n'est jamais écrasé : suffixe numérique.
-            try? archiveData(report, archive: archive).write(to: Self.freeJSONURL(nextTo: url))
-            NSWorkspace.shared.activateFileViewerSelecting([url])
+            if case .failure(let error) = try ReportExportFiles.save(pdf: pdf, json: { try archiveData(report, archive: archive) }, to: url),
+               let json = offerJSONAfterFailure(error, report: report, archive: archive) {
+                files.append(json)
+            }
+            NSWorkspace.shared.activateFileViewerSelecting(files)
         } catch {
             showError(error)
         }
     }
 
-    /// `nom.json`, ou `nom-2.json`, `nom-3.json`… si le fichier existe déjà.
-    static func freeJSONURL(nextTo pdf: URL) -> URL {
-        let base = pdf.deletingPathExtension()
-        var candidate = base.appendingPathExtension("json")
-        var n = 2
-        while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = base.deletingLastPathComponent().appendingPathComponent("\(base.lastPathComponent)-\(n)").appendingPathExtension("json")
-            n += 1
-        }
-        return candidate
+    /// Le PDF est enregistré, sa copie JSON non : on le dit, et on propose de l'enregistrer ailleurs.
+    private static func offerJSONAfterFailure(_ error: Error, report: ConditionReport, archive: PublishedReportArchive?) -> URL? {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = L("The PDF is saved, but not its JSON copy.", "Le PDF est enregistré, mais pas sa copie JSON.")
+        alert.informativeText = error.localizedDescription
+        alert.addButton(withTitle: L("Export as JSON…", "Exporter en JSON…"))
+        alert.addButton(withTitle: L("Close", "Fermer")).keyEquivalent = "\u{1b}"
+        return alert.runModal() == .alertFirstButtonReturn ? saveJSON(report, archive: archive) : nil
     }
 
     private static func archiveData(_ report: ConditionReport, archive: PublishedReportArchive?) throws -> Data {
@@ -41,9 +43,13 @@ enum ReportExporter {
     }
 
     static func writePDF(_ report: ConditionReport, detailed: Bool, publication: PublicationRecord? = nil, logo: Data? = nil, to url: URL) throws {
+        try pdfData(report, detailed: detailed, publication: publication, logo: logo).write(to: url)
+    }
+
+    private static func pdfData(_ report: ConditionReport, detailed: Bool, publication: PublicationRecord?, logo: Data?) throws -> Data {
         try render(ReportPages.make(report, detailed: detailed, publication: publication, logo: logo), size: ReportPage.size,
                    title: L("Condition report — \(report.profile.displayName)", "Rapport d'état — \(report.profile.displayName)"),
-                   appVersion: report.appVersion, to: url)
+                   appVersion: report.appVersion)
     }
 
     /// Fiche A5 pour les boutiques (offre Pro) : nom du Mac, 4 chiffres clés, QR code en grand.
@@ -59,13 +65,16 @@ enum ReportExporter {
     static func writeSheet(_ archive: PublishedReportArchive, logo: Data?, to url: URL) throws {
         try render([ShopSheetPage(report: archive.report, publication: archive.publication, logo: logo)], size: ShopSheetPage.size,
                    title: L("Sheet — \(archive.report.profile.displayName)", "Fiche — \(archive.report.profile.displayName)"),
-                   appVersion: archive.report.appVersion, to: url)
+                   appVersion: archive.report.appVersion).write(to: url)
     }
 
-    private static func render<Page: View>(_ pages: [Page], size: CGSize, title: String, appVersion: String, to url: URL) throws {
+    /// Rendu en mémoire : écrit directement dans un fichier, CoreGraphics tronque le PDF sans erreur si le disque est plein.
+    private static func render<Page: View>(_ pages: [Page], size: CGSize, title: String, appVersion: String) throws -> Data {
+        let data = NSMutableData()
         var mediaBox = CGRect(origin: .zero, size: size)
         let info: [CFString: Any] = [kCGPDFContextTitle: title, kCGPDFContextCreator: "Aman Check \(appVersion)"]
-        guard let context = CGContext(url as CFURL, mediaBox: &mediaBox, info as CFDictionary) else {
+        guard let consumer = CGDataConsumer(data: data),
+              let context = CGContext(consumer: consumer, mediaBox: &mediaBox, info as CFDictionary) else {
             throw CocoaError(.fileWriteUnknown)
         }
         for page in pages {
@@ -76,14 +85,24 @@ enum ReportExporter {
             context.endPDFPage()
         }
         context.closePDF()
+        return data as Data
     }
 
     static func exportJSON(_ report: ConditionReport, archive: PublishedReportArchive? = nil) {
-        guard let url = savePanel(name: fileName(report, ext: "json"), type: .json) else { return }
+        guard let url = saveJSON(report, archive: archive) else { return }
+        NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    /// nil si la personne a annulé, ou si l'écriture a échoué (erreur déjà montrée).
+    private static func saveJSON(_ report: ConditionReport, archive: PublishedReportArchive?) -> URL? {
+        guard let url = savePanel(name: fileName(report, ext: "json"), type: .json) else { return nil }
         do {
             try archiveData(archive?.report ?? report, archive: archive).write(to: url)
-            NSWorkspace.shared.activateFileViewerSelecting([url])
-        } catch { showError(error) }
+            return url
+        } catch {
+            showError(error)
+            return nil
+        }
     }
 
     /// JSON brut de tout ce qui a été lu + journal des événements de test, pour les testeurs.

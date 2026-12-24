@@ -363,6 +363,7 @@
 "Export as PDF…": "PDF Olarak Dışa Aktar…",
 "Open in Preview to Print": "Yazdırmak için Önizleme'de Aç",
 "Export as JSON…": "JSON Olarak Dışa Aktar…",
+"The PDF is saved, but not its JSON copy.": "PDF kaydedildi, ancak JSON kopyası kaydedilemedi.",
 "Serial no. ": "Seri no ",
 "Scan to view the full report": "Tam raporu görmek için tarayın",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "Seri numarasının son 4 karakterini Mac'in altındakilerle karşılaştırın.",

@@ -564,6 +564,7 @@ extension AmanTranslations {
         "The Bar Shows Nothing": "Çubuk Hiçbir Şey Göstermiyor",
         "The Mac did not react to the lid": "Mac kapağa tepki vermedi",
         "The Mac's full serial number": "Mac'in tam seri numarası",
+        "The PDF is saved, but not its JSON copy.": "PDF kaydedildi, ancak JSON kopyası kaydedilemedi.",
         "The Sensor Does Not Respond": "Sensör Yanıt Vermiyor",
         "The Touch Bar has its own test, right after this one.": "Touch Bar'ın kendi testi var, hemen bundan sonra.",
         "The battery does not report its current capacity in mAh.": "Pil geçerli kapasitesini mAh olarak bildirmiyor.",

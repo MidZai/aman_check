@@ -363,6 +363,7 @@
 "Export as PDF…": "Exporteren als PDF…",
 "Open in Preview to Print": "Openen in Voorvertoning om af te drukken",
 "Export as JSON…": "Exporteren als JSON…",
+"The PDF is saved, but not its JSON copy.": "De pdf is bewaard, maar de JSON-kopie niet.",
 "Serial no. ": "Serienr. ",
 "Scan to view the full report": "Scan om het volledige rapport te bekijken",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "Vergelijk de laatste 4 tekens van het serienummer met die onder op de Mac.",

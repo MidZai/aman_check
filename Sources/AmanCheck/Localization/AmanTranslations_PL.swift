@@ -564,6 +564,7 @@ extension AmanTranslations {
         "The Bar Shows Nothing": "Pasek nic nie pokazuje",
         "The Mac did not react to the lid": "Mac nie zareagował na pokrywę",
         "The Mac's full serial number": "Pełny numer seryjny Maca",
+        "The PDF is saved, but not its JSON copy.": "Plik PDF został zapisany, ale jego kopia JSON nie.",
         "The Sensor Does Not Respond": "Czujnik nie reaguje",
         "The Touch Bar has its own test, right after this one.": "Touch Bar ma własny test, zaraz po tym.",
         "The battery does not report its current capacity in mAh.": "Bateria nie zgłasza swojej bieżącej pojemności w mAh.",

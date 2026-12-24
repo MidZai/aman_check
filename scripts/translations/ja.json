@@ -363,6 +363,7 @@
 "Export as PDF…": "PDFで書き出す…",
 "Open in Preview to Print": "プレビューで開いてプリント",
 "Export as JSON…": "JSONで書き出す…",
+"The PDF is saved, but not its JSON copy.": "PDFは保存されましたが、JSONのコピーは保存されていません。",
 "Serial no. ": "シリアル番号 ",
 "Scan to view the full report": "スキャンして完全なレポートを表示",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "シリアル番号の末尾4文字をMacの底面のものと比べてください。",

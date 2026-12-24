@@ -363,6 +363,7 @@
 "Export as PDF…": "Експортувати у PDF…",
 "Open in Preview to Print": "Відкрити у Перегляді для друку",
 "Export as JSON…": "Експортувати у JSON…",
+"The PDF is saved, but not its JSON copy.": "PDF збережено, а його копію у JSON — ні.",
 "Serial no. ": "Серійний № ",
 "Scan to view the full report": "Відскануйте, щоб відкрити повний звіт",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "Порівняйте останні 4 символи серійного номера з тими, що на нижній панелі Mac.",

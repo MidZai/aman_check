@@ -564,6 +564,7 @@ extension AmanTranslations {
         "The Bar Shows Nothing": "Thanh không hiện gì",
         "The Mac did not react to the lid": "Máy Mac không phản ứng với nắp",
         "The Mac's full serial number": "Số sê-ri đầy đủ của máy Mac",
+        "The PDF is saved, but not its JSON copy.": "Đã lưu PDF nhưng chưa lưu được bản sao JSON.",
         "The Sensor Does Not Respond": "Cảm biến không phản hồi",
         "The Touch Bar has its own test, right after this one.": "Touch Bar có bài kiểm tra riêng, ngay sau bài này.",
         "The battery does not report its current capacity in mAh.": "Pin không báo cáo dung lượng hiện tại theo mAh.",

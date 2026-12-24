@@ -363,6 +363,7 @@
 "Export as PDF…": "PDF로 내보내기…",
 "Open in Preview to Print": "미리보기에서 열어 프린트",
 "Export as JSON…": "JSON으로 내보내기…",
+"The PDF is saved, but not its JSON copy.": "PDF는 저장되었지만 JSON 사본은 저장되지 않았습니다.",
 "Serial no. ": "일련번호 ",
 "Scan to view the full report": "스캔하여 전체 보고서 보기",
 "Compare the last 4 characters of the serial number with the ones under the Mac.": "일련번호의 마지막 4자를 Mac 바닥면의 번호와 비교하십시오.",

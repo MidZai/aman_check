@@ -564,6 +564,7 @@ extension AmanTranslations {
         "The Bar Shows Nothing": "Панель ничего не показывает",
         "The Mac did not react to the lid": "Mac не отреагировал на крышку",
         "The Mac's full serial number": "Полный серийный номер Mac",
+        "The PDF is saved, but not its JSON copy.": "PDF сохранён, а его копия в JSON — нет.",
         "The Sensor Does Not Respond": "Датчик не отвечает",
         "The Touch Bar has its own test, right after this one.": "У Touch Bar есть свой тест, сразу после этого.",
         "The battery does not report its current capacity in mAh.": "Аккумулятор не сообщает текущую ёмкость в мА·ч.",
