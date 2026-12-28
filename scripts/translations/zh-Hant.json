@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Veridis Go 網站…",
 "Erase all guided test results?": "要清除所有引導測試的結果嗎？",
 "This model was sold under two years, and nothing on this Mac proves which one.": "此型號曾以兩個年份販售，這台 Mac 上沒有任何資訊能證明是哪一年。",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 個有編號的區域會佔滿整個觸控列。用手指逐一點一下：它們會變成綠色，此處和觸控列上都會變。測試結束後，聲音、亮度和 Siri 按鈕會恢復顯示。"
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 個有編號的區域會佔滿整個觸控列。用手指逐一點一下：它們會變成綠色，此處和觸控列上都會變。測試結束後，聲音、亮度和 Siri 按鈕會恢復顯示。",
+"Apple enrollment servers": "Apple 註冊伺服器",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "每台 Mac 都會向 Apple 伺服器查詢自己是否屬於公司或學校。在 /etc/hosts 檔案中封鎖這些伺服器會隱藏企業管理。",
+"The /etc/hosts file could not be read.": "無法讀取 /etc/hosts 檔案。",
+"No redirection in the /etc/hosts file.": "/etc/hosts 檔案中沒有重新導向。",
+"Company management can be hidden in other ways, which are not detected here.": "企業管理也可能以其他方式隱藏，此處無法偵測。",
+"The /etc/hosts file redirects {0}.": "/etc/hosts 檔案重新導向了 {0}。",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "這可能隱藏了企業管理（MDM）。購買前，請賣家清除這台 Mac，然後在設定輔助程式中連接網際網路：不應出現任何組織。",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check 尚不清楚哪些感應器測量此處理器的溫度。"
 }

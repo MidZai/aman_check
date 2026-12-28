@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Site da Veridis Go…",
 "Erase all guided test results?": "Apagar todos os resultados dos testes guiados?",
 "This model was sold under two years, and nothing on this Mac proves which one.": "Este modelo foi vendido com dois anos diferentes, e nada neste Mac comprova qual deles.",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 zonas numeradas ocupam toda a Touch Bar. Toque em cada uma com um dedo: ela fica verde, aqui e na barra. Os botões de som, brilho e Siri voltam depois do teste."
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 zonas numeradas ocupam toda a Touch Bar. Toque em cada uma com um dedo: ela fica verde, aqui e na barra. Os botões de som, brilho e Siri voltam depois do teste.",
+"Apple enrollment servers": "Servidores de registro da Apple",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "Todo Mac pergunta aos servidores da Apple se pertence a uma empresa ou escola. Bloqueá-los no arquivo /etc/hosts oculta o gerenciamento corporativo.",
+"The /etc/hosts file could not be read.": "Não foi possível ler o arquivo /etc/hosts.",
+"No redirection in the /etc/hosts file.": "Nenhum redirecionamento no arquivo /etc/hosts.",
+"Company management can be hidden in other ways, which are not detected here.": "O gerenciamento corporativo pode ser ocultado de outras formas, que não são detectadas aqui.",
+"The /etc/hosts file redirects {0}.": "O arquivo /etc/hosts redireciona {0}.",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Isso pode ocultar um gerenciamento corporativo (MDM). Antes de comprar, peça para apagar o Mac e conecte-o à internet no Assistente de Configuração: nenhuma organização deve aparecer.",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "O Aman Check ainda não sabe quais sensores medem a temperatura deste processador."
 }

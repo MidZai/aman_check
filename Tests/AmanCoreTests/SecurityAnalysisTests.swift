@@ -176,6 +176,69 @@ struct SecurityAnalysisTests {
         #expect(SecurityAnalysis.mdm(enrollmentOutput: "Enrolled via DEP: \(answer)\nMDM enrollment: Yes\n", exitCode: 0).status == .problem)
     }
 
+    /// `/etc/hosts` livré avec macOS.
+    private static let defaultHosts = """
+    ##
+    # Host Database
+    #
+    # localhost is used to configure the loopback interface
+    ##
+    127.0.0.1\tlocalhost
+    255.255.255.255\tbroadcasthost
+    ::1             localhost
+    """
+
+    @Test("/etc/hosts d'origine : aucun signal, information neutre, limite rappelée")
+    func enrollmentServersDefault() {
+        for hosts in [Self.defaultHosts, ""] {
+            let m = SecurityAnalysis.enrollmentServers(hostsFile: hosts)
+            #expect(m.status == .info)
+            #expect(m.displayText == SecurityAnalysis.noSignal)
+            #expect(m.note != nil)
+        }
+    }
+
+    @Test("/etc/hosts : un serveur d'inscription redirigé est à surveiller, quelle que soit l'écriture", arguments: [
+        "0.0.0.0 mdmenrollment.apple.com",
+        "127.0.0.1\tMDMEnrollment.Apple.com",
+        "  ::1   localhost mdmenrollment.apple.com. # bloqué",
+        "0.0.0.0 example.com\r\n0.0.0.0 mdmenrollment.apple.com\r\n",
+        "17.0.0.1 mdmenrollment.apple.com"
+    ])
+    func enrollmentServersRedirected(_ line: String) {
+        let m = SecurityAnalysis.enrollmentServers(hostsFile: Self.defaultHosts + "\n" + line)
+        #expect(m.status == .watch)
+        #expect(m.value == .text("mdmenrollment.apple.com"))
+    }
+
+    @Test("/etc/hosts : commentaires et noms voisins ignorés", arguments: [
+        "# 0.0.0.0 mdmenrollment.apple.com",
+        "0.0.0.0 example.com # mdmenrollment.apple.com",
+        "0.0.0.0 mdmenrollment.apple.com.example.com",
+        "0.0.0.0 notiprofiles.apple.com",
+        "0.0.0.0 gdmf.apple.com",
+        "mdmenrollment.apple.com"
+    ])
+    func enrollmentServersIgnored(_ line: String) {
+        #expect(SecurityAnalysis.enrollmentServers(hostsFile: line).status == .info)
+    }
+
+    @Test("/etc/hosts illisible : non disponible, jamais « aucun signal »")
+    func enrollmentServersUnreadable() {
+        #expect(SecurityAnalysis.enrollmentServers(hostsFile: nil).status == .unavailable)
+    }
+
+    @Test("/etc/hosts : le reste du fichier ne va jamais dans le rapport ; le signal est dans « À vérifier »")
+    func enrollmentServersPrivacy() throws {
+        let m = SecurityAnalysis.enrollmentServers(hostsFile: "10.0.0.5 intranet.example.com\n0.0.0.0 iprofiles.apple.com deviceenrollment.apple.com\n")
+        #expect(m.value == .text("deviceenrollment.apple.com, iprofiles.apple.com"))
+        let profile = DeviceProfile.make(modelIdentifier: "MacBookPro16,1", detected: .init(hasBattery: true))
+        let report = ConditionReport(appVersion: "test", profile: profile, measurements: [m], tests: [], plannedTests: [])
+        let json = String(decoding: try ReportCoding.encode(report), as: UTF8.self)
+        #expect(!json.contains("intranet") && !json.contains("10.0.0.5"))
+        #expect(ReportInsights.toCheck(report).contains { $0.key == MetricID.enrollmentServers })
+    }
+
     @Test("Mot de passe firmware : manuel sur Intel, sans objet sur puce Apple")
     func firmware() {
         #expect(SecurityAnalysis.firmwarePassword(chip: .intelT2).status == .manualRequired)

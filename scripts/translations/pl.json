@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Witryna Veridis Go…",
 "Erase all guided test results?": "Usunąć wszystkie wyniki testów z przewodnikiem?",
 "This model was sold under two years, and nothing on this Mac proves which one.": "Ten model sprzedawano pod dwoma rocznikami i nic na tym Macu nie dowodzi, który to rocznik.",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 ponumerowanych pól wypełnia cały pasek Touch Bar. Dotknij każdego palcem: zmieni kolor na zielony tutaj i na pasku. Przyciski dźwięku, jasności i Siri wrócą po teście."
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 ponumerowanych pól wypełnia cały pasek Touch Bar. Dotknij każdego palcem: zmieni kolor na zielony tutaj i na pasku. Przyciski dźwięku, jasności i Siri wrócą po teście.",
+"Apple enrollment servers": "Serwery rejestracji Apple",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "Każdy Mac pyta serwery Apple, czy należy do firmy lub szkoły. Zablokowanie ich w pliku /etc/hosts ukrywa zarządzanie firmowe.",
+"The /etc/hosts file could not be read.": "Nie udało się odczytać pliku /etc/hosts.",
+"No redirection in the /etc/hosts file.": "Brak przekierowań w pliku /etc/hosts.",
+"Company management can be hidden in other ways, which are not detected here.": "Zarządzanie firmowe można ukryć też w inny sposób, którego ta kontrola nie wykrywa.",
+"The /etc/hosts file redirects {0}.": "Plik /etc/hosts przekierowuje {0}.",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Może to ukrywać zarządzanie firmowe (MDM). Przed zakupem poproś o wymazanie Maca, a potem połącz go z internetem w Asystencie ustawień: nie powinna pojawić się żadna organizacja.",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check nie wie jeszcze, które czujniki mierzą temperaturę tego procesora."
 }

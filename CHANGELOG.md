@@ -2,6 +2,15 @@
 
 All notable changes to Aman Check are documented here.
 
+## Unreleased
+
+### Security
+- New check, "Apple enrollment servers": the app reads `/etc/hosts`, without a password, and says when Apple's enrollment servers are redirected there. It is a common way to hide company management (MDM). Finding nothing is never shown as a good point, because other ways exist.
+
+### Sensors
+- Processor temperature on M3 and later (and A18 Pro): shown as "Not available". The app averaged sensors that are not all processor cores on these chips, so the figure could be wrong. M1, M2 and Intel are unchanged.
+- The diagnostic export now lists the temperature sensors of Apple silicon Macs, to identify those of the newer chips.
+
 ## 1.1.4 — 2026-12-24
 
 ### Guided tests

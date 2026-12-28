@@ -16,7 +16,7 @@ struct MeasurementTests {
 
     @Test("Chaque identifiant a un libellé humain, sans snake_case")
     func catalogLabels() {
-        let ids = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.firmwarePassword, MetricID.sip, MetricID.fileVault,
+        let ids = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.enrollmentServers, MetricID.firmwarePassword, MetricID.sip, MetricID.fileVault,
                    MetricID.virtualMachine, MetricID.configProfiles, MetricID.securityChip, MetricID.modelName,
                    MetricID.modelIdentifier, MetricID.modelYear, MetricID.chip, MetricID.cpuCores, MetricID.gpu,
                    MetricID.ram, MetricID.storageCapacity, MetricID.macOS, MetricID.macOSMax, MetricID.serial,

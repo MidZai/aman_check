@@ -235,6 +235,13 @@
           "level" : "advanced",
           "section" : "security"
         },
+        "security.enrollment_servers" : {
+          "help" : "Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.",
+          "isJudged" : true,
+          "label" : "Apple enrollment servers",
+          "level" : "essential",
+          "section" : "locks"
+        },
         "security.filevault" : {
           "help" : "Disk encryption. Neither good nor bad: it is erased with the Mac.",
           "isJudged" : false,
@@ -716,6 +723,13 @@
           "level" : "advanced",
           "section" : "security"
         },
+        "security.enrollment_servers" : {
+          "help" : "Chaque Mac demande aux serveurs d'Apple s'il appartient à une entreprise ou à une école. Les bloquer dans le fichier /etc/hosts masque cette gestion.",
+          "isJudged" : true,
+          "label" : "Serveurs d'inscription Apple",
+          "level" : "essential",
+          "section" : "locks"
+        },
         "security.filevault" : {
           "help" : "Chiffrement du disque. Ni bon ni mauvais : il disparaît avec l'effacement du Mac.",
           "isJudged" : false,
@@ -973,12 +987,14 @@
     "security.activation_lock",
     "security.apple_account",
     "security.mdm",
+    "security.enrollment_servers",
     "security.firmware_password"
   ],
   "metricOrder" : [
     "security.activation_lock",
     "security.apple_account",
     "security.mdm",
+    "security.enrollment_servers",
     "security.firmware_password",
     "security.sip",
     "security.filevault",

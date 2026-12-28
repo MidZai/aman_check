@@ -194,6 +194,7 @@ Optionnel : lien vers la vérification de couverture Apple (checkcoverage.apple.
 **MDM / enrôlement automatisé (DEP/ABM)**
 - Piste : `profiles status -type enrollment` (sorties du type « Enrolled via DEP: Yes/No », « MDM enrollment: Yes/No »). Parser de façon tolérante (la sortie varie selon la version de macOS) ; en cas de sortie inattendue ⇒ `Vérification impossible`.
 - ⚠️ **Limite :** un Mac effacé appartenant à une organisation peut ne se révéler qu'à l'assistant de configuration, une fois connecté à Internet. Message : « Un contrôle depuis la session actuelle ne remplace pas la vérification de l'assistant de configuration après effacement. »
+- Fichier `/etc/hosts` (lisible sans mot de passe) : une entrée pour `deviceenrollment`, `iprofiles`, `mdmenrollment` ou `acmdm.apple.com` ⇒ *À surveiller*. Rien trouvé ⇒ *Information*, jamais vert : d'autres contournements existent. Le reste du fichier n'est ni gardé ni journalisé.
 - Détecter aussi la présence de profils de configuration installés si accessible sans droits admin ; sinon l'indiquer.
 
 **Mot de passe firmware / verrouillage de récupération**
@@ -218,7 +219,7 @@ Section « Capteurs » de l'analyse automatique (ventilateurs, température), et
 |---|---|---|---|---|
 | Ventilateurs | « Ventilateurs » / « Fans » | SMC, clé `FNum` | Mesuré automatiquement | Tous (« Pas de ventilateur sur ce modèle » pour MacBook Air Apple Silicon et MacBook 12 pouces, d'après le catalogue) |
 | Vitesse | « Vitesse des ventilateurs » / « Fan speed » | SMC, `F0Ac`, `F1Ac`… | Mesuré automatiquement | Mac avec ventilateur |
-| Température du processeur | « Température du processeur » / « Processor temperature » | SMC : Intel `TCXC`, `TC0E`, `TC0F`, `TC0D`, `TC0P` (la première lisible) ; Apple Silicon moyenne des clés `Tp*` | Mesuré automatiquement | Tous |
+| Température du processeur | « Température du processeur » / « Processor temperature » | SMC : Intel `TCXC`, `TC0E`, `TC0F`, `TC0D`, `TC0P` (la première lisible) ; M1 et M2 moyenne des clés `Tp*` ; M3 et suivantes, A18 Pro : *Non disponible* (sondes non identifiées) | Mesuré automatiquement | Tous |
 | Capot | « Capteur du capot » / « Lid sensor » | `AppleClamshellState` (IOPMrootDomain), notifications de veille et de réveil (`NSWorkspace`) ; sinon réponse de la personne | Mesuré automatiquement, ou Constaté par l'utilisateur | Portables |
 | Luminosité ambiante | « Capteur de luminosité » / « Ambient light sensor » | 1) Le capteur lui-même, par l'interface HID publique (norme HID *Sensors* : page 0x20, usage Lumière ambiante 0x41, champ Éclairement 0x4D1, en lux ; périphérique intégré seulement, pour ne pas lire le capteur d'un écran Apple externe) ; 2) à défaut, luminosité de l'écran intégré par `IODisplayGetFloatParameter` (Intel) ; 3) sinon réponse de la personne. Pas d'API privée | Mesuré automatiquement, ou Constaté par l'utilisateur | Portables et iMac (tous ont ce capteur, à côté de la caméra ; pas les Mac mini, Studio et Pro) |
 | Rétroéclairage du clavier | « Rétroéclairage du clavier » / « Keyboard backlight » | Question à la personne | Constaté par l'utilisateur | Portables |

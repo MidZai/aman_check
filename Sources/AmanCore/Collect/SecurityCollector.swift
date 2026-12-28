@@ -41,6 +41,7 @@ public enum SecurityCollector {
             lock,
             account,
             SecurityAnalysis.mdm(enrollmentOutput: enr?.stdout, exitCode: enr?.exitCode),
+            SecurityAnalysis.enrollmentServers(hostsFile: FileManager.default.contents(atPath: "/etc/hosts").map { String(decoding: $0, as: UTF8.self) }),
             SecurityAnalysis.firmwarePassword(chip: profile.chip),
             SecurityAnalysis.sip(csrutilOutput: csr?.stdout),
             SecurityAnalysis.fileVault(fdesetupOutput: fde?.stdout),

@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Sitio web de Veridis Go…",
 "Erase all guided test results?": "¿Borrar todos los resultados de las pruebas guiadas?",
 "This model was sold under two years, and nothing on this Mac proves which one.": "Este modelo se vendió con dos años distintos y nada en este Mac demuestra cuál es.",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 zonas numeradas ocupan toda la Touch Bar. Toca cada una con un dedo: se vuelve verde, aquí y en la barra. Los botones de sonido, brillo y Siri vuelven después de la prueba."
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 zonas numeradas ocupan toda la Touch Bar. Toca cada una con un dedo: se vuelve verde, aquí y en la barra. Los botones de sonido, brillo y Siri vuelven después de la prueba.",
+"Apple enrollment servers": "Servidores de inscripción de Apple",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "Cada Mac pregunta a los servidores de Apple si pertenece a una empresa o a un centro educativo. Bloquearlos en el archivo /etc/hosts oculta la gestión de empresa.",
+"The /etc/hosts file could not be read.": "No se pudo leer el archivo /etc/hosts.",
+"No redirection in the /etc/hosts file.": "Ninguna redirección en el archivo /etc/hosts.",
+"Company management can be hidden in other ways, which are not detected here.": "La gestión de empresa puede ocultarse por otros medios, que aquí no se detectan.",
+"The /etc/hosts file redirects {0}.": "El archivo /etc/hosts redirige {0}.",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Esto puede ocultar una gestión de empresa (MDM). Antes de comprar, pida que borren el Mac y conéctelo a Internet en el Asistente de configuración: no debe aparecer ninguna organización.",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check aún no sabe qué sensores miden la temperatura de este procesador."
 }

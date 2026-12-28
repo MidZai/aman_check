@@ -40,13 +40,35 @@ public enum SMCValue {
     /// Sondes du processeur des Mac Intel, de la plus représentative à la moins représentative :
     /// boîtier (PECI), puis puce, puis proximité.
     public static let intelCPUTemperatureKeys = ["TCXC", "TC0E", "TC0F", "TC0D", "TC0P"]
-    /// Apple Silicon : sondes des cœurs, préfixe « Tp » (M1, M2). TODO: à valider sur machine réelle (M3, M4).
+    /// Apple Silicon : sondes des cœurs, préfixe « Tp » (M1, M2 seulement, voir `CPUTemperatureSource`).
     public static let appleSiliconCPUTemperaturePrefix = "Tp"
+    /// Préfixes relevés dans le journal de diagnostic : de quoi identifier les sondes des puces M3 et suivantes.
+    public static let appleSiliconDiagnosticPrefixes = ["Tp", "Te", "Tf"]
 
     /// Température plausible d'une sonde de processeur, en °C.
     public static func isPlausibleTemperature(_ celsius: Double) -> Bool { (5...130).contains(celsius) }
     /// Vitesse plausible d'un ventilateur, en tours par minute.
     public static func isPlausibleFanSpeed(_ rpm: Double) -> Bool { (0...12_000).contains(rpm) }
+}
+
+/// Sondes à lire pour la température du processeur, selon la puce.
+public enum CPUTemperatureSource: Sendable, Equatable {
+    /// Mac Intel : `SMCValue.intelCPUTemperatureKeys`.
+    case intel
+    /// M1 et M2 : moyenne des sondes « Tp ».
+    case appleSiliconCores
+    /// M3 et suivantes, A18 Pro, puce inconnue : les sondes des cœurs changent de nom selon la puce, et des clés « Tp »
+    /// y mesurent autre chose que les cœurs. Leur moyenne serait plausible mais fausse : aucune température affichée.
+    case unidentified
+
+    /// `brand` : `machdep.cpu.brand_string` (« Apple M3 Pro »).
+    public static func detect(isAppleSilicon: Bool, brand: String?) -> CPUTemperatureSource {
+        guard isAppleSilicon else { return .intel }
+        let prefix = "Apple M"
+        guard let brand, brand.hasPrefix(prefix),
+              let generation = Int(brand.dropFirst(prefix.count).prefix(while: \.isNumber)) else { return .unidentified }
+        return generation == 1 || generation == 2 ? .appleSiliconCores : .unidentified
+    }
 }
 
 /// Ce que l'app a pu lire dans le SMC. `smcAvailable` faux : le service AppleSMC n'a pas répondu
@@ -57,14 +79,17 @@ public struct SensorReading: Sendable, Equatable {
     /// Une entrée par ventilateur (`F0Ac`, `F1Ac`…) ; `nil` : vitesse illisible.
     public var fanSpeeds: [Double?]
     public var cpuTemperature: Double?
+    public var cpuTemperatureSource: CPUTemperatureSource
     /// Clés lues, pour la section Avancé (« FNum, F0Ac, F1Ac, TCXC »).
     public var method: String?
 
-    public init(smcAvailable: Bool, fanCount: Int? = nil, fanSpeeds: [Double?] = [], cpuTemperature: Double? = nil, method: String? = nil) {
+    public init(smcAvailable: Bool, fanCount: Int? = nil, fanSpeeds: [Double?] = [], cpuTemperature: Double? = nil,
+                cpuTemperatureSource: CPUTemperatureSource = .intel, method: String? = nil) {
         self.smcAvailable = smcAvailable
         self.fanCount = fanCount
         self.fanSpeeds = fanSpeeds
         self.cpuTemperature = cpuTemperature
+        self.cpuTemperatureSource = cpuTemperatureSource
         self.method = method
     }
 }
@@ -131,7 +156,12 @@ public enum SensorAnalysis {
         }
 
         // Température du processeur.
-        if let t = r.cpuTemperature, SMCValue.isPlausibleTemperature(t) {
+        if r.smcAvailable && r.cpuTemperatureSource == .unidentified {
+            result.append(.unavailable(MetricID.cpuTemperature,
+                                       note: L("Aman Check does not know yet which sensors measure the temperature of this processor.",
+                                               "Aman Check ne sait pas encore quelles sondes mesurent la température de ce processeur."),
+                                       method: method))
+        } else if let t = r.cpuTemperature, SMCValue.isPlausibleTemperature(t) {
             let high = t >= restingTemperatureWatch
             result.append(Measurement(id: MetricID.cpuTemperature, value: .double((t * 10).rounded() / 10), unit: "°C",
                                       status: high ? .watch : .info, method: method, collectedAt: now,

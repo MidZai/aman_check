@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Сайт Veridis Go…",
 "Erase all guided test results?": "Стерти всі результати тестів із підказками?",
 "This model was sold under two years, and nothing on this Mac proves which one.": "Ця модель продавалася під двома роками, і ніщо на цьому Mac не доводить, який із них правильний.",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 пронумерованих зон займають усю панель Touch Bar. Торкніться кожної пальцем: вона стане зеленою тут і на панелі. Кнопки звуку, яскравості та Siri повернуться після тесту."
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "12 пронумерованих зон займають усю панель Touch Bar. Торкніться кожної пальцем: вона стане зеленою тут і на панелі. Кнопки звуку, яскравості та Siri повернуться після тесту.",
+"Apple enrollment servers": "Сервери реєстрації Apple",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "Кожен Mac запитує сервери Apple, чи належить він компанії або школі. Їх блокування у файлі /etc/hosts приховує корпоративне керування.",
+"The /etc/hosts file could not be read.": "Не вдалося прочитати файл /etc/hosts.",
+"No redirection in the /etc/hosts file.": "У файлі /etc/hosts немає переспрямувань.",
+"Company management can be hidden in other ways, which are not detected here.": "Корпоративне керування можна приховати й іншими способами, які тут не виявляються.",
+"The /etc/hosts file redirects {0}.": "Файл /etc/hosts переспрямовує {0}.",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Це може приховувати корпоративне керування (MDM). Перед купівлею попросіть стерти Mac, а потім підключіть його до інтернету в Асистенті налаштування: жодна організація не має з'явитися.",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check поки не знає, які датчики вимірюють температуру цього процесора."
 }
