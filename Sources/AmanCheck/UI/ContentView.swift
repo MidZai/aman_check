@@ -74,7 +74,7 @@ struct ContentView: View {
                     publisher.exportPDF(controller.report)
                 }
                 Button(L("Export Report as JSON…", "Exporter le rapport en JSON…")) {
-                    ReportExporter.exportJSON(controller.report)
+                    publisher.exportJSON(controller.report)
                 }
                 Divider()
                 Button(L("Export Diagnostic Data…", "Exporter les données de diagnostic…")) {

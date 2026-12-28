@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "Kurumsal yönetim, burada algılanmayan başka yollarla da gizlenebilir.",
 "The /etc/hosts file redirects {0}.": "/etc/hosts dosyası şunları yönlendiriyor: {0}.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Bu, kurumsal yönetimi (MDM) gizleyebilir. Satın almadan önce Mac'i sildirin, ardından Ayarlama Yardımcısı'nda internete bağlayın: hiçbir kuruluş görünmemelidir.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check, bu işlemcinin sıcaklığını hangi sensörlerin ölçtüğünü henüz bilmiyor."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check, bu işlemcinin sıcaklığını hangi sensörlerin ölçtüğünü henüz bilmiyor.",
+"USB ports": "USB bağlantı noktaları",
+"No, Wirelessly": "Hayır, kablosuz",
+"Yes, with a Cable": "Evet, kabloyla",
+"Is it connected with a cable?": "Kabloyla mı bağlı?",
+"Drive in good health": "Sürücü sağlıklı",
+"Drive power-on hours": "Sürücü açık kalma süresi",
+"Data written to the drive": "Sürücüye yazılan veri",
+"Drive temperature": "Sürücü sıcaklığı",
+"Drive model": "Sürücü modeli",
+"Not reported by this drive.": "Bu sürücü bildirmiyor.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "Bu sürücü sağlık verilerini (S.M.A.R.T.) macOS'e sunmuyor."
 }

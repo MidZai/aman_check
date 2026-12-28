@@ -21,9 +21,11 @@ final class MicrophoneModel: ObservableObject {
     /// Au-dessus de ce niveau, on considère qu'un son a été capté (voix ou tapotement).
     static let signalThresholdDB: Float = -40
 
-    private let engine = AVAudioEngine()
-    private let playbackEngine = AVAudioEngine()
-    private let player = AVAudioPlayerNode()
+    // Recréés quand l'entrée change : un moteur garde le format du micro avec lequel il a démarré.
+    private var engine = AVAudioEngine()
+    private var playbackEngine = AVAudioEngine()
+    private var player = AVAudioPlayerNode()
+    private var inputTimer: Timer?
     private var recorded: [AVAudioPCMBuffer] = []
     private var recordFormat: AVAudioFormat?
 
@@ -36,8 +38,33 @@ final class MicrophoneModel: ObservableObject {
         default: permission = .denied
         }
         DiagnosticLog.shared.log("micro", "autorisation : \(permission)")
-        guard permission == .granted else { return }
+        // Test fermé pendant la demande d'autorisation : ne rien démarrer.
+        guard permission == .granted, !Task.isCancelled else { return }
         input = AudioDevices.defaultDevice(input: true)
+        startEngine()
+        inputTimer?.invalidate()
+        inputTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.followInput() }
+        }
+    }
+
+    /// L'entrée a changé (micro du Mac choisi dans les réglages Son, casque débranché) : on repart de zéro avec elle.
+    /// Un son capté ou enregistré par l'autre micro ne compte pas.
+    private func followInput() {
+        guard !isRecording, !isPlaying, let current = AudioDevices.defaultDevice(input: true, log: false),
+              current.id != input?.id || current.dataSource != input?.dataSource else { return }
+        DiagnosticLog.shared.log("micro", "entrée changée : intégré=\(current.isBuiltIn)")
+        stopEngines()
+        engine = AVAudioEngine()
+        playbackEngine = AVAudioEngine()
+        player = AVAudioPlayerNode()
+        recorded = []
+        recordFormat = nil
+        hasRecording = false
+        level = 0
+        peakDB = -160
+        error = nil
+        input = current
         startEngine()
     }
 
@@ -118,6 +145,12 @@ final class MicrophoneModel: ObservableObject {
     }
 
     func stop() {
+        inputTimer?.invalidate()
+        inputTimer = nil
+        stopEngines()
+    }
+
+    private func stopEngines() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
         player.stop()
@@ -140,7 +173,7 @@ struct MicrophoneTestView: View {
                 case .unknown:
                     ProgressView()
                 case .granted:
-                    if let input = model.input, !input.isBuiltIn {
+                    if let input = model.input, !input.isInternalMicrophone {
                         Callout(tint: .orange, symbol: "mic.slash") {
                             Text(L("The current input is “\(input.name)”, not this Mac's microphone. Change it in Sound settings.",
                                    "L'entrée actuelle est « \(input.name) », pas le micro du Mac. Changez-la dans les réglages Son."))
@@ -189,8 +222,10 @@ struct MicrophoneTestView: View {
 
     private func complete(heard: Bool) {
         model.stop()
-        // Un micro externe ne dit rien de celui du Mac : non testé, à refaire sans le périphérique.
-        if let input = model.input, !input.isBuiltIn {
+        // Un micro externe, prise casque comprise, ne dit rien de celui du Mac : non testé, à refaire sans le périphérique.
+        // Relu ici aussi : l'entrée a pu changer pendant l'enregistrement.
+        let used = [model.input, AudioDevices.defaultDevice(input: true)].compactMap { $0 }
+        if used.contains(where: { !$0.isInternalMicrophone }) {
             finish(TestResult.notTested(.microphone, reason: AudioDeviceText.externalDeviceReason))
             return
         }

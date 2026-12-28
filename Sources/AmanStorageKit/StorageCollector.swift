@@ -57,6 +57,24 @@ public enum StorageCollector {
         disk.mediumType == .rotational ? L("Drive wear", "Usure du disque") : nil
     }
 
+    /// Même règle pour les autres lignes : sur un disque à plateaux, le rapport ne parle jamais de SSD.
+    static func title(_ id: String, _ disk: PhysicalDisk) -> String? {
+        guard disk.mediumType == .rotational else { return nil }
+        switch id {
+        case MetricID.storagePowerOnHours: return L("Drive power-on hours", "Heures de fonctionnement du disque")
+        case MetricID.storageDataWritten: return L("Data written to the drive", "Données écrites sur le disque")
+        case MetricID.storageTemperature: return L("Drive temperature", "Température du disque")
+        case MetricID.storageModel: return L("Drive model", "Modèle du disque")
+        case MetricID.storagePercentageUsed: return wearTitle(disk)
+        default: return nil
+        }
+    }
+
+    /// Mesure non fournie par le disque, avec son bon libellé.
+    private static func missing(_ id: String, _ disk: PhysicalDisk, note: String, now: Date) -> Measurement {
+        Measurement(id: id, value: nil, status: .unavailable, collectedAt: now, note: note, title: title(id, disk))
+    }
+
     static func evaluate(_ snapshot: DiskHealthSnapshot) -> HealthAssessment {
         switch snapshot {
         case .nvme(let log, let identify): return HealthEngine.evaluate(smart: log, identify: identify)
@@ -75,27 +93,30 @@ public enum StorageCollector {
     }
 
     public static func measurements(_ reading: Reading?, now: Date = Date()) -> [AmanCore.Measurement] {
-        let notReported = L("Not reported by this SSD.", "Non fourni par ce SSD.")
         guard let reading else {
             return [.unavailable(MetricID.storageHealth, note: L("No internal drive found.", "Aucun disque interne détecté."))]
         }
         var result: [Measurement] = []
         let disk = reading.disk
+        let notReported = disk.mediumType == .rotational ? L("Not reported by this drive.", "Non fourni par ce disque.")
+                                                         : L("Not reported by this SSD.", "Non fourni par ce SSD.")
         let othersNote: String? = reading.otherInternalDisks.isEmpty ? nil
             : L("Other internal drives: \(reading.otherInternalDisks.map(\.model).joined(separator: ", "))",
                 "Autres disques internes : \(reading.otherInternalDisks.map(\.model).joined(separator: ", "))")
         result.append(Measurement(id: MetricID.storageModel, value: .text(disk.model), status: .info,
-                                  method: "IOKit", collectedAt: now, display: disk.model, note: othersNote))
+                                  method: "IOKit", collectedAt: now, display: disk.model, note: othersNote,
+                                  title: title(MetricID.storageModel, disk)))
         result.append(Measurement(id: MetricID.storageInterface, value: .text(interfaceLabel(disk)), status: .info,
                                   method: "IOKit", collectedAt: now, display: interfaceLabel(disk)))
 
         guard let snapshot = reading.snapshot, let health = reading.health else {
-            let note = L("This SSD does not expose its health data (S.M.A.R.T.) to macOS.",
-                         "Ce SSD ne fournit pas ses données de santé (S.M.A.R.T.) à macOS.")
+            let note = disk.mediumType == .rotational
+                ? L("This drive does not expose its health data (S.M.A.R.T.) to macOS.", "Ce disque ne fournit pas ses données de santé (S.M.A.R.T.) à macOS.")
+                : L("This SSD does not expose its health data (S.M.A.R.T.) to macOS.", "Ce SSD ne fournit pas ses données de santé (S.M.A.R.T.) à macOS.")
             result.insert(Measurement(id: MetricID.storageHealth, value: nil, status: .unavailable,
                                       method: reading.error, collectedAt: now, note: note, title: healthTitle(disk)), at: 0)
             for id in [MetricID.storagePowerOnHours, MetricID.storageDataWritten, MetricID.storagePercentageUsed] {
-                result.append(.unavailable(id, note: note))
+                result.append(missing(id, disk, note: note, now: now))
             }
             return result
         }
@@ -121,7 +142,7 @@ public enum StorageCollector {
         if health.status == .unknown {
             let note = health.reasons.first ?? notReported
             for id in [MetricID.storagePowerOnHours, MetricID.storageDataWritten, MetricID.storagePercentageUsed] {
-                result.append(.unavailable(id, note: note))
+                result.append(missing(id, disk, note: note, now: now))
             }
             return result
         }
@@ -129,18 +150,20 @@ public enum StorageCollector {
         if let hours = metrics.powerOnHours {
             result.append(Measurement(id: MetricID.storagePowerOnHours, value: .int(Int64(clamping: hours)), unit: "h", status: .info,
                                       method: protocolName + " · Power On Hours", collectedAt: now, display: Formatters.hours(hours),
-                                      detail: L("≈ \(Formatters.approximateDuration(hours: hours)) powered on", "≈ \(Formatters.approximateDuration(hours: hours)) sous tension")))
+                                      detail: L("≈ \(Formatters.approximateDuration(hours: hours)) powered on", "≈ \(Formatters.approximateDuration(hours: hours)) sous tension"),
+                                      title: title(MetricID.storagePowerOnHours, disk)))
         } else {
-            result.append(.unavailable(MetricID.storagePowerOnHours, note: notReported))
+            result.append(missing(MetricID.storagePowerOnHours, disk, note: notReported, now: now))
         }
 
         if let written = metrics.bytesWritten {
             result.append(Measurement(id: MetricID.storageDataWritten, value: .int(Int64(clamping: written)), unit: "B", status: .info,
                                       method: protocolName + (metrics.bytesRead != nil ? " · Data Units Written × 512 000" : ""),
                                       collectedAt: now, display: Formatters.bytes(written),
-                                      detail: metrics.bytesRead.map { L("Read: \(Formatters.bytes($0))", "Lues : \(Formatters.bytes($0))") }))
+                                      detail: metrics.bytesRead.map { L("Read: \(Formatters.bytes($0))", "Lues : \(Formatters.bytes($0))") },
+                                      title: title(MetricID.storageDataWritten, disk)))
         } else {
-            result.append(.unavailable(MetricID.storageDataWritten, note: notReported))
+            result.append(missing(MetricID.storageDataWritten, disk, note: notReported, now: now))
         }
 
         if let used = metrics.percentageUsed {
@@ -176,7 +199,8 @@ public enum StorageCollector {
         }
         if let temp = metrics.temperatureC {
             result.append(Measurement(id: MetricID.storageTemperature, value: .int(Int64(temp)), unit: "°C", status: .info,
-                                      method: protocolName, collectedAt: now, display: Formatters.temperature(temp)))
+                                      method: protocolName, collectedAt: now, display: Formatters.temperature(temp),
+                                      title: title(MetricID.storageTemperature, disk)))
         }
         return result
     }

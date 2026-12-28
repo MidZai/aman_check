@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "企業管理は別の方法でも隠すことができ、それらはここでは検出されません。",
 "The /etc/hosts file redirects {0}.": "/etc/hostsファイルが{0}をリダイレクトしています。",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "企業管理（MDM）が隠れている可能性があります。購入前にMacを消去してもらい、設定アシスタントでインターネットに接続してください。組織名が表示されなければ問題ありません。",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "このプロセッサの温度を測るセンサーを、Aman Checkはまだ特定できていません。"
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "このプロセッサの温度を測るセンサーを、Aman Checkはまだ特定できていません。",
+"USB ports": "USBポート",
+"No, Wirelessly": "いいえ、ワイヤレスです",
+"Yes, with a Cable": "はい、ケーブルです",
+"Is it connected with a cable?": "ケーブルで接続されていますか？",
+"Drive in good health": "ドライブは良好",
+"Drive power-on hours": "ドライブの通電時間",
+"Data written to the drive": "ドライブへの書き込み量",
+"Drive temperature": "ドライブの温度",
+"Drive model": "ドライブのモデル",
+"Not reported by this drive.": "このドライブからは提供されていません。",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "このドライブは健康データ（S.M.A.R.T.）をmacOSに提供していません。"
 }

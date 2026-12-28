@@ -177,7 +177,8 @@ public enum ReportInsights {
         if let ssd = r.measurement(MetricID.storageHealth), ssd.status == .good {
             let wear = r.measurement(MetricID.storagePercentageUsed)?.value?.intValue
             points.append(ReportPoint(key: "ssd", status: .good,
-                                      title: L("SSD in good health", "SSD en bonne santé"),
+                                      // Titre propre à la machine : disque à plateaux (`StorageCollector.healthTitle`).
+                                      title: ssd.title == nil ? L("SSD in good health", "SSD en bonne santé") : L("Drive in good health", "Disque en bonne santé"),
                                       detail: wear.map { L("\($0)% of its rated endurance used", "\($0) % de son endurance prévue utilisée") }))
         }
         // « Dernier macOS » : la version en cours si elle dépasse celle connue de l'app. Le point fort n'est

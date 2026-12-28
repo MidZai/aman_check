@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "कंपनी प्रबंधन को अन्य तरीकों से भी छिपाया जा सकता है, जिनका यहाँ पता नहीं चलता।",
 "The /etc/hosts file redirects {0}.": "/etc/hosts फ़ाइल {0} को रीडायरेक्ट करती है।",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "इससे कंपनी प्रबंधन (MDM) छिप सकता है। खरीदने से पहले Mac को मिटवाएँ, फिर Setup Assistant में उसे इंटरनेट से जोड़ें: कोई संगठन नहीं दिखना चाहिए।",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check को अभी पता नहीं है कि कौन से सेंसर इस प्रोसेसर का तापमान मापते हैं।"
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check को अभी पता नहीं है कि कौन से सेंसर इस प्रोसेसर का तापमान मापते हैं।",
+"USB ports": "USB पोर्ट",
+"No, Wirelessly": "नहीं, वायरलेस",
+"Yes, with a Cable": "हाँ, केबल से",
+"Is it connected with a cable?": "क्या यह केबल से जुड़ा है?",
+"Drive in good health": "ड्राइव अच्छी स्थिति में",
+"Drive power-on hours": "ड्राइव चालू रहने के घंटे",
+"Data written to the drive": "ड्राइव पर लिखा गया डेटा",
+"Drive temperature": "ड्राइव तापमान",
+"Drive model": "ड्राइव मॉडल",
+"Not reported by this drive.": "यह ड्राइव इसकी जानकारी नहीं देती।",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "यह ड्राइव macOS को अपना स्वास्थ्य डेटा (S.M.A.R.T.) नहीं देती।"
 }

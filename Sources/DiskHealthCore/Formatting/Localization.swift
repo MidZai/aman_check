@@ -150,7 +150,7 @@ public enum AppLanguage: String, CaseIterable, Identifiable, Codable, Sendable {
             if lower.starts(with: "vi") { return .vietnamese }
             if lower.starts(with: "uk") { return .ukrainian }
         }
-        return .french
+        return .english
     }
 }
 

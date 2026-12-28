@@ -11,6 +11,22 @@ All notable changes to Aman Check are documented here.
 - Processor temperature on M3 and later (and A18 Pro): shown as "Not available". The app averaged sensors that are not all processor cores on these chips, so the figure could be wrong. M1, M2 and Intel are unchanged.
 - The diagnostic export now lists the temperature sensors of Apple silicon Macs, to identify those of the newer chips.
 
+### Guided tests
+- Ports: headphones or a display alone no longer give "Good" when no USB port was seen. The result is "Needs attention".
+- Ports, on Macs with USB-A ports (iMac, Mac mini…): a device plugged straight into the Mac now counts, instead of being taken for one behind a hub.
+- Ports: when a display appears, the app asks whether it is connected with a cable. A Sidecar or AirPlay display no longer validates the video output.
+- Speakers and microphone: wired headphones no longer validate the Mac's own speakers or microphone.
+- Microphone: the test follows the input chosen in Sound settings, without closing and reopening it.
+- Lid sensor: when macOS reports the lid position, only a real closing and opening counts. A display that sleeps on its own no longer does.
+
+### Interface
+- A Mac set to a language the app does not have now opens in English, not French.
+- Hard disk drives: the report no longer calls them "SSD".
+- "Publish the Report…" is hidden from the menu while online publication is not available.
+
+### Privacy
+- The diagnostic log no longer contains the names of audio devices, cameras, displays, keyboards and mice, or the serial number of the power adapter.
+
 ## 1.1.4 — 2026-12-24
 
 ### Guided tests

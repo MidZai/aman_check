@@ -37,7 +37,7 @@ final class CameraSession: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         // Caméra intégrée uniquement : pas une caméra externe ni l'iPhone (Continuité).
         let all = AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera], mediaType: .video, position: .unspecified).devices
         let devices = all.filter(Self.isBuiltInCamera)
-        DiagnosticLog.shared.log("caméra", "caméras : \(all.map { "\($0.localizedName) [\($0.modelID), transport \($0.transportType)]" }) · intégrées : \(devices.map(\.localizedName))")
+        DiagnosticLog.shared.log("caméra", "caméras : \(all.map { "[\($0.modelID), transport \($0.transportType)]" }) · intégrées : \(devices.count)")
         guard let device = devices.first else { state = .noCamera; return }
         deviceName = device.localizedName
 

@@ -59,7 +59,7 @@ final class ExternalInputMonitor: ObservableObject {
         guard active else { return }
         let found = ExternalInputGuard.blockers(for: test, devices: HIDInventory.devices())
         if found != blockers {
-            DiagnosticLog.shared.log(test.rawValue, "périphériques externes : \(found.isEmpty ? "aucun" : found.joined(separator: ", "))")
+            DiagnosticLog.shared.log(test.rawValue, "périphériques externes : \(found.count)")
             blockers = found
         }
     }

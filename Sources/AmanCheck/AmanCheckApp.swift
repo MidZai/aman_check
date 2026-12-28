@@ -75,17 +75,19 @@ struct AmanCheckApp: App {
                 .keyboardShortcut("e", modifiers: .command)
                 .disabled(controller.phase != .results)
                 Button(L("Export Report as JSON…", "Exporter le rapport en JSON…")) {
-                    ReportExporter.exportJSON(controller.report)
+                    publisher.exportJSON(controller.report)
                 }
                 .disabled(controller.phase != .results)
                 // Niveau 2 : rien n'est envoyé avant la feuille de confirmation.
-                Button(L("Publish the Report…", "Publier le rapport…")) {
-                    controller.selection = .report
-                    publisher.resetError()
-                    publisher.showSheet = true
+                if PublishClient.isAvailable {
+                    Button(L("Publish the Report…", "Publier le rapport…")) {
+                        controller.selection = .report
+                        publisher.resetError()
+                        publisher.showSheet = true
+                    }
+                    .keyboardShortcut("p", modifiers: [.command, .shift])
+                    .disabled(controller.phase != .results || controller.profile.isSimulated)
                 }
-                .keyboardShortcut("p", modifiers: [.command, .shift])
-                .disabled(controller.phase != .results || controller.profile.isSimulated)
                 Button(L("Export Diagnostic Data…", "Exporter les données de diagnostic…")) {
                     ReportExporter.exportDiagnostic(controller.report)
                 }

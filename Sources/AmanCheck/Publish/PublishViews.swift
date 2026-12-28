@@ -113,10 +113,11 @@ struct VerifiableReportSection: View {
 /// Publications précédentes, pour pouvoir les retirer à tout moment.
 struct PreviousPublicationsSection: View {
     @EnvironmentObject var publisher: PublishController
-    let currentReportID: String
+    /// Publication affichée au-dessus. Les autres pages du même contrôle (republication) restent en ligne : on les liste.
+    let currentPublicID: String?
 
     var body: some View {
-        let previous = publisher.entries.filter { !$0.withdrawn && $0.reportID != currentReportID }
+        let previous = publisher.entries.filter { !$0.withdrawn && $0.id != currentPublicID }
         if !previous.isEmpty {
             Section(L("Previous publications", "Publications précédentes")) {
                 ForEach(previous) { entry in

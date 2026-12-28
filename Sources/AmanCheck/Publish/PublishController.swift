@@ -220,6 +220,11 @@ extension PublishController {
                                     logo: license?.isPro == true ? license?.logoData : nil)
     }
 
+    /// Même règle pour le JSON : un rapport publié s'exporte tel que publié, avec son identifiant public et sa signature.
+    func exportJSON(_ report: ConditionReport) {
+        ReportExporter.exportJSON(report, archive: published[report.reportID])
+    }
+
     func exportPDF(_ report: ConditionReport, detailed: Bool = true) {
         ReportExporter.exportPDF(report, detailed: detailed, archive: published[report.reportID],
                                  logo: license?.isPro == true ? license?.logoData : nil)
