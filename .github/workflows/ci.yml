@@ -17,7 +17,8 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: macos-26
+    # Machine Intel : moins demandée que les arm64, qui restent parfois sans réponse. La version produite est universelle.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Build
