@@ -115,7 +115,7 @@ final class PublishController: ObservableObject {
         state = .publishing
         DiagnosticLog.shared.log("publication", "envoi de \(bytes.count) octets")
         do {
-            let response = try await client.publish(reportBytes: bytes, licenseKey: key)
+            let response = try await client.publish(reportBytes: bytes, licenseKey: key, previous: previousPublication())
             // L'empreinte renvoyée doit être celle des octets envoyés.
             guard response.sha256 == ReportCoding.sha256(bytes) else { throw PublishError.server }
             Keychain.write(key, account: Keychain.licenseAccount)
@@ -143,6 +143,14 @@ final class PublishController: ObservableObject {
         }
     }
 
+    /// Publication la plus récente dont ce Mac a encore le jeton, même retirée.
+    private func previousPublication() -> (publicId: String, manageToken: String)? {
+        for entry in entries {
+            if let token = Keychain.read(Keychain.manageTokenAccount(entry.id)) { return (entry.id, token) }
+        }
+        return nil
+    }
+
     func resetError() {
         if case .failed = state { state = .idle }
     }
@@ -167,7 +175,7 @@ final class PublishController: ObservableObject {
             state = .failed(.server)
             return
         }
-        Keychain.delete(Keychain.manageTokenAccount(entry.id))
+        // Le jeton reste dans le trousseau : il prouve au serveur qu'un nouveau contrôle vient du même Mac.
         if let index = entries.firstIndex(where: { $0.id == entry.id }) { entries[index].withdrawn = true }
         Self.saveEntries(entries)
         if published[entry.reportID]?.publication.publicId == entry.id { published[entry.reportID] = nil }

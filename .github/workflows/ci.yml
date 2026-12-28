@@ -7,6 +7,11 @@ on:
     tags: ["v*"]
   pull_request:
 
+# Un nouveau commit remplace l'exécution en attente du précédent.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 

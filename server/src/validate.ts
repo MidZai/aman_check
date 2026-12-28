@@ -14,6 +14,8 @@ export type EncodedValue = { int?: { _0: number }; double?: { _0: number }; text
 
 export interface ReportMeasurement {
   id: string;
+  /** Titre propre à cette mesure (« Disque » sur un Mac sans SSD), prioritaire sur le libellé du catalogue. */
+  title?: string | null;
   value?: EncodedValue | null;
   unit?: string | null;
   status: string;

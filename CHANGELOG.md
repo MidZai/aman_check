@@ -24,6 +24,11 @@ All notable changes to Aman Check are documented here.
 - Hard disk drives: the report no longer calls them "SSD".
 - "Publish the Report…" is hidden from the menu while online publication is not available.
 
+### Online publication (not open yet)
+- Two Macs of the same configuration are no longer taken for the same Mac.
+- A credit can no longer be lost or charged twice when publishing fails or is sent twice at once. Going back to an earlier version of a report publishes a valid page.
+- Refunds: a late payment event cannot reactivate a refunded order, a partial refund keeps the license, and every key of an order works.
+
 ### Privacy
 - The diagnostic log no longer contains the names of audio devices, cameras, displays, keyboards and mice, or the serial number of the power adapter.
 

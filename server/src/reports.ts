@@ -84,42 +84,18 @@ export async function publishReport(env: Env, request: Request, now: Date): Prom
   const sha256 = await sha256Hex(bytes);
 
   // Nouvelle tentative après une coupure : même clé, même empreinte → même publication, sans crédit.
-  const existing = await env.DB
-    .prepare("SELECT * FROM reports WHERE license_id = ?1 AND sha256 = ?2 AND status != 'withdrawn' ORDER BY published_at DESC LIMIT 1")
-    .bind(license.id, sha256)
-    .first<ReportRow>();
-  if (existing) {
-    // L'app n'a peut-être jamais reçu le premier jeton : on en émet un nouveau, l'ancien cesse de valoir.
-    const manageToken = await issueManageToken(env.DB, existing.public_id);
-    return Response.json(
-      { ...publicationBlock(env, existing), creditsRemaining: await remainingCredits(env.DB, license.id), manageToken, replayed: true },
-      { status: 200, headers: { "Cache-Control": "no-store" } },
-    );
-  }
+  const replayed = await replayPublication(env, license, sha256);
+  if (replayed) return replayed;
 
   // Règle de consommation (§9) : gratuit si ce Mac a déjà consommé un crédit sur cette clé depuis moins de 30 jours.
-  const sameMac = serialLast4.length > 0;
-  const previous = sameMac
-    ? await env.DB
-        .prepare(
-          `SELECT credit_anchor_at FROM reports WHERE license_id = ?1 AND model_identifier = ?2 AND serial_last4 = ?3
-           ORDER BY published_at DESC LIMIT 1`,
-        )
-        .bind(license.id, modelIdentifier, serialLast4)
-        .first<{ credit_anchor_at: string }>()
-    : null;
+  const previous = await previousPublication(env.DB, request, license.id, report.reportID, modelIdentifier, serialLast4);
   const withinWindow = !!previous && Date.parse(previous.credit_anchor_at) + cfg.validityDays * DAY_MS > now.getTime();
+  const creditAnchor = withinWindow ? previous.credit_anchor_at : isoSeconds(now);
+  const charged = !withinWindow;
+  if (charged && license.plan === "pro" && !isProActive(license, now)) return apiError("no_credit", "abonnement terminé");
+  const consumedCredit = charged && license.plan === "single" ? 1 : 0;
 
-  let consumedCredit = 0;
-  let creditAnchor = isoSeconds(now);
-  if (withinWindow) {
-    creditAnchor = previous!.credit_anchor_at;
-  } else {
-    const refusal = await consumeCredit(env.DB, license, now, cfg.proMonthlyCap);
-    if (refusal) return refusal;
-    consumedCredit = license.plan === "single" ? 1 : 0;
-  }
-
+  // Tout ce qui peut échouer (signature) se fait avant de toucher au crédit.
   const publicId = formatPublicId(newPublicId());
   const publishedAt = isoSeconds(now);
   const validUntil = isoSeconds(new Date(now.getTime() + cfg.validityDays * DAY_MS));
@@ -127,34 +103,54 @@ export async function publishReport(env: Env, request: Request, now: Date): Prom
   const signature = await signEd25519(env.SIGNING_PRIVATE_KEY, signedMessage(publicId, sha256, publishedAt));
   const manageToken = newManageToken();
 
+  const values: unknown[] = [publicId, report.reportID, license.id, modelIdentifier, serialLast4, bytes, sha256, signature, keyId,
+    request.headers.get("X-App-Version") ?? report.appVersion, report.generatedAt, publishedAt, validUntil,
+    await sha256Hex(manageToken), consumedCredit, creditAnchor];
+  // Le droit de publier est vérifié au moment de l'écriture : deux envois simultanés ne partagent pas un crédit.
+  let condition = "1";
+  if (charged && license.plan === "single") {
+    condition = "(SELECT credits FROM licenses WHERE id = ?3) > 0";
+  } else if (charged) {
+    condition = "(SELECT COUNT(*) FROM reports WHERE license_id = ?3 AND published_at >= ?17) < ?18";
+    values.push(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString(), cfg.proMonthlyCap);
+  }
+
+  // Une seule transaction : les deux mises à jour ne s'appliquent que si la publication a été créée.
+  const created = "EXISTS (SELECT 1 FROM reports WHERE public_id = ?1)";
   const statements = [
     env.DB
       .prepare(
         `INSERT INTO reports (public_id, report_id, license_id, model_identifier, serial_last4, body, sha256, signature, key_id,
            app_version, generated_at, published_at, valid_until, status, manage_token_hash, consumed_credit, credit_anchor_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, 'published', ?14, ?15, ?16)`,
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, 'published', ?14, ?15, ?16 WHERE ${condition}`,
       )
-      .bind(publicId, report.reportID, license.id, modelIdentifier, serialLast4, bytes, sha256, signature, keyId,
-        request.headers.get("X-App-Version") ?? report.appVersion, report.generatedAt, publishedAt, validUntil,
-        await sha256Hex(manageToken), consumedCredit, creditAnchor),
+      .bind(...values),
   ];
-  if (sameMac) {
+  if (consumedCredit) {
+    statements.push(env.DB.prepare(`UPDATE licenses SET credits = credits - 1 WHERE id = ?2 AND ${created}`).bind(publicId, license.id));
+  }
+  if (previous) {
     // L'ancienne page reste en ligne, à l'état « Remplacé », avec un lien vers la nouvelle.
     statements.push(
       env.DB
         .prepare(
           `UPDATE reports SET status = 'replaced', replaced_by = ?1
-           WHERE license_id = ?2 AND model_identifier = ?3 AND serial_last4 = ?4 AND status = 'published' AND public_id != ?1`,
+           WHERE license_id = ?2 AND status = 'published' AND public_id != ?1 AND ${created}
+             AND (public_id = ?3 OR (report_id = ?4 AND model_identifier = ?5 AND serial_last4 = ?6))`,
         )
-        .bind(publicId, license.id, modelIdentifier, serialLast4),
+        .bind(publicId, license.id, previous.public_id, report.reportID, modelIdentifier, serialLast4),
     );
   }
+  let results: D1Result[];
   try {
-    await env.DB.batch(statements);
+    results = await env.DB.batch(statements);
   } catch (error) {
-    if (consumedCredit) await env.DB.prepare("UPDATE licenses SET credits = credits + 1 WHERE id = ?1").bind(license.id).run();
+    // Le même rapport vient d'être publié par un envoi simultané : même réponse qu'une nouvelle tentative.
+    const concurrent = await replayPublication(env, license, sha256);
+    if (concurrent) return concurrent;
     throw error;
   }
+  if (results[0].meta.changes === 0) return apiError("no_credit", license.plan === "pro" ? "plafond mensuel atteint" : undefined);
 
   return Response.json(
     {
@@ -165,19 +161,39 @@ export async function publishReport(env: Env, request: Request, now: Date): Prom
   );
 }
 
-/** Décompte d'un crédit, ou réponse 402. Pro : rien n'est décompté, plafond technique mensuel. */
-async function consumeCredit(db: D1Database, license: LicenseRow, now: Date, proMonthlyCap: number): Promise<Response | null> {
-  if (license.plan === "pro") {
-    if (!isProActive(license, now)) return apiError("no_credit", "abonnement terminé");
-    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
-    const used = await db
-      .prepare("SELECT COUNT(*) AS n FROM reports WHERE license_id = ?1 AND published_at >= ?2")
-      .bind(license.id, monthStart)
-      .first<{ n: number }>();
-    return (used?.n ?? 0) >= proMonthlyCap ? apiError("no_credit", "plafond mensuel atteint") : null;
-  }
-  const result = await db.prepare("UPDATE licenses SET credits = credits - 1 WHERE id = ?1 AND credits > 0").bind(license.id).run();
-  return result.meta.changes === 1 ? null : apiError("no_credit");
+/** Publication en ligne des mêmes octets sur la même clé. L'app n'a peut-être jamais reçu le premier jeton : on en émet un nouveau. */
+async function replayPublication(env: Env, license: LicenseRow, sha256: string): Promise<Response | null> {
+  const existing = await env.DB
+    .prepare("SELECT * FROM reports WHERE license_id = ?1 AND sha256 = ?2 AND status = 'published'")
+    .bind(license.id, sha256)
+    .first<ReportRow>();
+  if (!existing) return null;
+  const manageToken = await issueManageToken(env.DB, existing.public_id);
+  return Response.json(
+    { ...publicationBlock(env, existing), creditsRemaining: await remainingCredits(env.DB, license.id), manageToken, replayed: true },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+/**
+ * Publication précédente de ce Mac sur cette clé. Modèle et 4 derniers caractères ne suffisent pas : sur les numéros
+ * de série à 12 caractères, ils désignent la configuration, pas l'exemplaire. Il faut en plus soit le même identifiant
+ * de rapport (même contrôle modifié), soit la preuve que l'app a fait la publication précédente (son jeton de gestion).
+ */
+async function previousPublication(
+  db: D1Database, request: Request, licenseId: string, reportId: string, model: string, last4: string,
+): Promise<{ public_id: string; credit_anchor_at: string } | null> {
+  const provenId = normalizePublicId(request.headers.get("X-Previous-Publication") ?? "");
+  const token = request.headers.get("X-Previous-Token")?.trim();
+  return db
+    .prepare(
+      `SELECT public_id, credit_anchor_at FROM reports
+       WHERE license_id = ?1 AND model_identifier = ?2 AND serial_last4 = ?3
+         AND (report_id = ?4 OR (public_id = ?5 AND manage_token_hash = ?6))
+       ORDER BY credit_anchor_at DESC, published_at DESC LIMIT 1`,
+    )
+    .bind(licenseId, model, last4, reportId, provenId && token ? formatPublicId(provenId) : "", token ? await sha256Hex(token) : "")
+    .first();
 }
 
 /** `DELETE /v1/reports/{publicId}` : retrait par l'auteur, contenu effacé immédiatement (§10). */

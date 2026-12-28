@@ -1,6 +1,6 @@
 /** `POST /webhooks/payment` : crée ou crédite une licence (cahier des charges §9). */
 import type { Env } from "../env";
-import { sha256Hex } from "../crypto";
+import { hashLicenseKey, sha256Hex } from "../crypto";
 import { apiError } from "../errors";
 import { createLicense, type Plan } from "../licenses";
 import { isoSeconds } from "../reports";
@@ -37,7 +37,10 @@ export async function handlePaymentWebhook(env: Env, request: Request, now: Date
 export async function applyPaymentEvent(db: D1Database, event: PaymentEvent, now: Date): Promise<Record<string, unknown>> {
   switch (event.kind) {
     case "grant": {
-      const existing = await db.prepare("SELECT id FROM licenses WHERE order_ref = ?1").bind(event.orderRef).first<{ id: string }>();
+      if (await isRevoked(db, event.orderRef)) return { applied: "ignore", reason: "commande remboursée" };
+      // Une commande peut porter plusieurs clés : seule la même clé est un doublon.
+      const existing = await db.prepare("SELECT id FROM licenses WHERE key_hash = ?1")
+        .bind(await hashLicenseKey(event.licenseKey)).first<{ id: string }>();
       if (existing) return { applied: "grant", licenseId: existing.id, alreadyExists: true };
       let validUntil = event.validUntil;
       if (event.plan === "pro") {
@@ -56,6 +59,7 @@ export async function applyPaymentEvent(db: D1Database, event: PaymentEvent, now
       return { applied: "grant", licenseId: id, plan: event.plan };
     }
     case "subscription": {
+      if (await isRevoked(db, event.orderRef)) return { applied: "ignore", reason: "commande remboursée" };
       const result = await db.prepare("UPDATE licenses SET valid_until = ?1 WHERE order_ref = ?2 AND plan = 'pro'")
         .bind(event.validUntil, event.orderRef).run();
       if (result.meta.changes === 0) {
@@ -67,6 +71,8 @@ export async function applyPaymentEvent(db: D1Database, event: PaymentEvent, now
       return { applied: "subscription", validUntil: event.validUntil };
     }
     case "revoke": {
+      await db.prepare("INSERT INTO revoked_orders (order_ref, revoked_at) VALUES (?1, ?2) ON CONFLICT (order_ref) DO NOTHING")
+        .bind(event.orderRef, isoSeconds(now)).run();
       await db.prepare("UPDATE licenses SET credits = 0, valid_until = CASE WHEN plan = 'pro' THEN ?1 ELSE valid_until END WHERE order_ref = ?2")
         .bind(now.toISOString(), event.orderRef).run();
       return { applied: "revoke" };
@@ -74,4 +80,9 @@ export async function applyPaymentEvent(db: D1Database, event: PaymentEvent, now
     case "ignore":
       return { applied: "ignore", reason: event.reason };
   }
+}
+
+/** Commande déjà remboursée : l'ordre des webhooks n'est pas garanti. */
+async function isRevoked(db: D1Database, orderRef: string): Promise<boolean> {
+  return !!(await db.prepare("SELECT 1 FROM revoked_orders WHERE order_ref = ?1").bind(orderRef).first());
 }

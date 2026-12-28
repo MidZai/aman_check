@@ -96,7 +96,7 @@ La clé publique est servie sur `https://DOMAINE/.well-known/aman-check-keys.jso
 
 **Lien avec le Mac**
 
-Aucun identifiant dérivé du numéro de série complet n'est envoyé dans cette version. Un hachage du numéro de série avec un sel embarqué dans l'app serait réversible par force brute. Le rapport est rattaché au Mac par le couple modèle + 4 derniers caractères, que l'acheteur compare avec la machine.
+Aucun identifiant dérivé du numéro de série complet n'est envoyé dans cette version. Un hachage du numéro de série avec un sel embarqué dans l'app serait réversible par force brute. L'acheteur compare le modèle et les 4 derniers caractères avec la machine. Pour le serveur, ils ne suffisent pas à reconnaître un Mac : une republication est rattachée par l'identifiant du rapport, ou par la publication précédente et son jeton de gestion.
 
 **États d'un rapport publié**
 
@@ -248,7 +248,7 @@ L'achat se fait dans le navigateur, sur une page hébergée par un prestataire q
 
 **Règle de consommation d'un crédit**
 
-- Une publication consomme un crédit si aucun rapport valide n'existe déjà pour la même clé, le même identifiant de modèle et les mêmes 4 caractères.
+- Une publication consomme un crédit si aucun rapport valide n'existe déjà pour la même clé et le même Mac (section 5).
 - Sinon, elle est gratuite et l'ancienne publication passe à l'état « Remplacé ».
 - L'offre Pro ne décompte rien, avec un plafond technique de 300 publications par mois contre les abus.
 
@@ -369,4 +369,4 @@ Les phases 1 à 3 permettent déjà un pilote avec des boutiques, en créant les
 - [ ] Tarif en dinars et mode d'encaissement local pour l'Algérie (avant le pilote boutiques).
 - [ ] Texte du bandeau légal de niveau 2 et page de confidentialité : à faire relire (avant la mise en ligne).
 - [ ] Retrait d'un rapport publié après effacement du Mac : le jeton de retrait n'existe que dans le trousseau du Mac, donc le vendeur ne peut plus retirer son rapport une fois le Mac effacé, alors que §3 dit qu'il le peut à tout moment. Piste : permettre le retrait avec la clé de licence.
-- [ ] Identification « licence + modèle + 4 derniers caractères » côté serveur : sur les numéros de série à 12 caractères (Mac Intel, premiers M1), ces 4 caractères désignent la configuration, pas l'exemplaire ; deux Mac de même configuration sont confondus. À trancher avant d'en faire une clé de rattachement.
+- [x] Identification du même Mac : tranché, par l'identifiant du rapport ou le jeton de la publication précédente (voir section 5). Raison : sur les numéros de série à 12 caractères (Mac Intel, premiers M1), les 4 derniers caractères désignent la configuration, pas l'exemplaire ; deux Mac de même configuration seraient confondus.

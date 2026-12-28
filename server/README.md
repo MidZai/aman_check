@@ -60,5 +60,8 @@ et lancer l'app avec `--publish-server http://127.0.0.1:8787` (seuls `127.0.0.1`
 
 - Une nouvelle tentative (même clé, mêmes octets) renvoie la publication existante, sans crédit, avec un **nouveau** jeton de gestion : l'app n'avait peut-être jamais reçu le premier.
 - Le crédit « 1 Mac pendant 30 jours » est ancré sur la publication qui l'a consommé : les republications de ce Mac sont gratuites jusqu'à 30 jours après, pas au-delà.
-- Un rapport sans numéro de série lisible consomme toujours un crédit (pas de rattachement possible à un Mac).
+- « Le même Mac » se prouve : même identifiant de rapport, ou en-têtes `X-Previous-Publication` et `X-Previous-Token` (publication précédente et son jeton de gestion, gardé dans le trousseau). Modèle et 4 derniers caractères doivent aussi correspondre, mais ne suffisent pas : deux Mac de même configuration peuvent les partager. Si le trousseau est effacé (Mac réinitialisé), un nouveau contrôle consomme un crédit.
+- Le crédit est décompté dans la transaction qui crée la publication. Une signature impossible ou deux envois simultanés ne font perdre aucun crédit.
+- Un remboursement total annule la commande pour de bon, quel que soit l'ordre des webhooks. Un remboursement partiel ne change rien.
+- Sans `IP_HASH_SECRET`, les pages de rapport répondent par une erreur : le secret est obligatoire.
 - Les valeurs mesurées (« 32 Go », « En bonne santé ») restent dans la langue de l'app qui a produit le rapport ; les libellés suivent la langue du navigateur.

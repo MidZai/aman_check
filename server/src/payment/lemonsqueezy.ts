@@ -55,6 +55,10 @@ export const lemonSqueezy: PaymentProvider = {
         return end ? { kind: "subscription", orderRef, validUntil: end } : { kind: "ignore", reason: `${event} sans date` };
       }
       case "order_refunded":
+        // Envoyé aussi pour un remboursement partiel : la commande reste alors valable.
+        if (a.status === "partial_refund" || (a.refunded !== true && a.status !== "refunded")) {
+          return { kind: "ignore", reason: "remboursement partiel" };
+        }
         return { kind: "revoke", orderRef };
       default:
         return { kind: "ignore", reason: event || "événement inconnu" };
