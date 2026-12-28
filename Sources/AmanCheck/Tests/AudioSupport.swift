@@ -15,7 +15,8 @@ enum AudioDevices {
         let volume: Float?
         let isMuted: Bool?
 
-        var isInternalSpeakers: Bool { isBuiltIn && dataSource != fourCC("hdpn") }
+        var isInternalSpeakers: Bool { AudioDeviceText.isMacSpeakers(isBuiltIn: isBuiltIn, dataSource: dataSource) }
+        var isInternalMicrophone: Bool { AudioDeviceText.isMacMicrophone(isBuiltIn: isBuiltIn, dataSource: dataSource) }
         var isHeadphones: Bool { isBuiltIn && dataSource == fourCC("hdpn") }
     }
 
@@ -23,7 +24,8 @@ enum AudioDevices {
         s.utf8.reduce(0) { ($0 << 8) | UInt32($1) }
     }
 
-    static func defaultDevice(input: Bool) -> Device? {
+    /// `log` : faux pour les relevés répétés, qui rempliraient le journal.
+    static func defaultDevice(input: Bool, log: Bool = true) -> Device? {
         var address = AudioObjectPropertyAddress(
             mSelector: input ? kAudioHardwarePropertyDefaultInputDevice : kAudioHardwarePropertyDefaultOutputDevice,
             mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
@@ -38,7 +40,8 @@ enum AudioDevices {
         let mute: UInt32? = read(deviceID, kAudioDevicePropertyMute, scope)
         let device = Device(id: deviceID, name: name(deviceID) ?? "?", isBuiltIn: transport == kAudioDeviceTransportTypeBuiltIn,
                             dataSource: source, volume: volume, isMuted: mute.map { $0 != 0 })
-        DiagnosticLog.shared.log("audio", "\(input ? "entrée" : "sortie") : \(device.name) intégré=\(device.isBuiltIn) source=\(source.map { String(format: "%08X", $0) } ?? "-") volume=\(volume.map { String($0) } ?? "-") muet=\(mute.map { String($0) } ?? "-")")
+        // Jamais le nom : « AirPods Pro de Karim » n'a rien à faire dans un export de diagnostic.
+        if log { DiagnosticLog.shared.log("audio", "\(input ? "entrée" : "sortie") : intégré=\(device.isBuiltIn) source=\(source.map { String(format: "%08X", $0) } ?? "-") volume=\(volume.map { String($0) } ?? "-") muet=\(mute.map { String($0) } ?? "-")") }
         return device
     }
 

@@ -141,9 +141,9 @@ struct ShopSheetPage: View {
             result.append(Figure(title: L("Battery capacity", "Capacité de la batterie"), value: text(MetricID.batteryHealth) ?? "—",
                                  detail: text(MetricID.batteryCycles).map { L("\($0) cycles", "\($0) cycles") }))
         }
-        result.append(Figure(title: L("SSD", "SSD"), value: text(MetricID.storageHealth) ?? "—",
+        result.append(Figure(title: report.measurement(MetricID.storageHealth)?.title == nil ? L("SSD", "SSD") : L("Disk", "Disque"), value: text(MetricID.storageHealth) ?? "—",
                              detail: text(MetricID.storagePercentageUsed).map { L("wear \($0)", "usure \($0)") }))
-        result.append(Figure(title: MetricCatalog.info(for: MetricID.storageDataWritten).label, value: text(MetricID.storageDataWritten) ?? "—",
+        result.append(Figure(title: report.measurement(MetricID.storageDataWritten)?.label ?? MetricCatalog.info(for: MetricID.storageDataWritten).label, value: text(MetricID.storageDataWritten) ?? "—",
                              detail: text(MetricID.storagePowerOnHours).map { L("\($0) powered on", "\($0) sous tension") }))
         result.append(Figure(title: L("Guided tests", "Tests guidés"), value: "\(s.testsDone) / \(s.testsPlanned)",
                              detail: L("done", "réalisés")))

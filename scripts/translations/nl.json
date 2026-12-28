@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "Bedrijfsbeheer kan ook op andere manieren worden verborgen, die hier niet worden gedetecteerd.",
 "The /etc/hosts file redirects {0}.": "Het bestand /etc/hosts leidt {0} om.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Dit kan bedrijfsbeheer (MDM) verbergen. Laat de Mac vóór de aankoop wissen en verbind hem daarna in de configuratie-assistent met internet: er mag geen organisatie verschijnen.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check weet nog niet welke sensoren de temperatuur van deze processor meten."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check weet nog niet welke sensoren de temperatuur van deze processor meten.",
+"USB ports": "USB-poorten",
+"No, Wirelessly": "Nee, draadloos",
+"Yes, with a Cable": "Ja, met een kabel",
+"Is it connected with a cable?": "Is het met een kabel aangesloten?",
+"Drive in good health": "Schijf in goede staat",
+"Drive power-on hours": "Bedrijfsuren van de schijf",
+"Data written to the drive": "Naar de schijf geschreven gegevens",
+"Drive temperature": "Schijftemperatuur",
+"Drive model": "Schijfmodel",
+"Not reported by this drive.": "Niet opgegeven door deze schijf.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "Deze schijf geeft de gezondheidsgegevens (S.M.A.R.T.) niet door aan macOS."
 }

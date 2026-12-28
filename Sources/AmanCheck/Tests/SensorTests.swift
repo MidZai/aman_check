@@ -31,8 +31,9 @@ final class LidMonitor: ObservableObject {
             MainActor.assumeIsolated { self?.poll() }
         }
         let center = NSWorkspace.shared.notificationCenter
+        // L'extinction de l'écran seul ne compte pas comme une veille (inactivité) : elle déclenche juste une lecture du capot.
         for (name, isSleep) in [(NSWorkspace.willSleepNotification, true), (NSWorkspace.didWakeNotification, false),
-                                (NSWorkspace.screensDidSleepNotification, true), (NSWorkspace.screensDidWakeNotification, false)] {
+                                (NSWorkspace.screensDidSleepNotification, nil), (NSWorkspace.screensDidWakeNotification, nil)] as [(Notification.Name, Bool?)] {
             tokens.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
                 MainActor.assumeIsolated { self?.power(isSleep: isSleep, name: note.name.rawValue) }
             })
@@ -64,12 +65,12 @@ final class LidMonitor: ObservableObject {
         }
     }
 
-    private func power(isSleep: Bool, name: String) {
+    private func power(isSleep: Bool?, name: String) {
         DiagnosticLog.shared.log("lid", name)
-        if isSleep {
-            observation.slept = true
-        } else if observation.slept {
-            observation.woke = true
+        switch isSleep {
+        case true?: observation.slept = true
+        case false? where observation.slept: observation.woke = true
+        default: break
         }
         poll()
     }

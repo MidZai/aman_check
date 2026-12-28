@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "يمكن إخفاء إدارة الشركة بطرق أخرى لا تُكتشف هنا.",
 "The /etc/hosts file redirects {0}.": "يعيد ملف ‎/etc/hosts توجيه {0}.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "قد يُخفي ذلك إدارة الشركة (MDM). قبل الشراء، اطلب مسح الـ Mac، ثم وصّله بالإنترنت في مساعد الإعداد: يجب ألا تظهر أي مؤسسة.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "لا يعرف Aman Check بعدُ أي المستشعرات تقيس حرارة هذا المعالج."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "لا يعرف Aman Check بعدُ أي المستشعرات تقيس حرارة هذا المعالج.",
+"USB ports": "منافذ USB",
+"No, Wirelessly": "لا، لاسلكيًا",
+"Yes, with a Cable": "نعم، بكابل",
+"Is it connected with a cable?": "هل هي موصولة بكابل؟",
+"Drive in good health": "القرص بصحة جيدة",
+"Drive power-on hours": "ساعات تشغيل القرص",
+"Data written to the drive": "البيانات المكتوبة على القرص",
+"Drive temperature": "حرارة القرص",
+"Drive model": "طراز القرص",
+"Not reported by this drive.": "لا يوفرها هذا القرص.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "لا يوفر هذا القرص بياناته الصحية (S.M.A.R.T.) لـ macOS."
 }

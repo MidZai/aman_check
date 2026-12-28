@@ -21,13 +21,19 @@ final class PortsMonitor: ObservableObject {
         var id: String { rawValue }
     }
 
-    enum ItemState: Equatable { case waiting, ok(String), skipped, notWorking }
+    enum ItemState: Equatable {
+        case waiting, ok(String), skipped, notWorking
+        /// Écran apparu : macOS ne dit pas de façon fiable s'il est branché par câble (Sidecar, AirPlay), la personne le dit.
+        case needsCableAnswer(String)
+    }
 
     struct PortHit: Identifiable, Equatable {
         let id: String          // clé du port physique
         let label: String
         let device: String
         let speed: String?
+        /// Vu derrière un concentrateur : ne prouve rien sur un port précis du Mac.
+        let behindHub: Bool
     }
 
     @Published private(set) var ports: [PortHit] = []
@@ -124,12 +130,12 @@ final class PortsMonitor: ObservableObject {
         let key = port.number.map { "usbc-\($0)" } ?? "port-\(port.name)"
         guard !ports.contains(where: { $0.id == key }) else { return }
         let label = port.number.map { L("USB-C port no. \($0)", "Port USB-C n° \($0)") } ?? L("USB port", "Port USB")
-        ports.append(PortHit(id: key, label: label, device: name, speed: speed.flatMap(Self.speedText)))
+        ports.append(PortHit(id: key, label: label, device: name, speed: speed.flatMap(Self.speedText), behindHub: port.behindHub))
     }
 
     /// Remonte le registre jusqu'au port du contrôleur (« SSP1@00100000 », classe …XHCI…Port).
     /// TODO: à valider sur Apple Silicon (classes de contrôleur différentes).
-    nonisolated static func rootPort(of device: io_object_t) -> (name: String, number: Int?) {
+    nonisolated static func rootPort(of device: io_object_t) -> (name: String, number: Int?, behindHub: Bool) {
         var current = device
         IOObjectRetain(current)
         defer { IOObjectRelease(current) }
@@ -145,10 +151,11 @@ final class PortsMonitor: ObservableObject {
                 var nameBuffer = [CChar](repeating: 0, count: 128)
                 IORegistryEntryGetName(current, &nameBuffer)
                 let number = (IORegistryEntryCreateCFProperty(current, "UsbCPortNumber" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? NSNumber)?.intValue
-                return (String(cString: nameBuffer), number)
+                // Port d'un concentrateur : « AppleUSB20HubPort », « AppleUSB30HubPort » ; port du Mac : « …XHCI…Port ».
+                return (String(cString: nameBuffer), number, cls.contains("HubPort"))
             }
         }
-        return ("?", nil)
+        return ("?", nil, false)
     }
 
     /// Valeurs de « Device Speed » d'IOUSBHostDevice. TODO: à valider pour 4 et plus.
@@ -179,11 +186,12 @@ final class PortsMonitor: ObservableObject {
                 let details = IOPSCopyExternalPowerAdapterDetails()?.takeRetainedValue() as? [String: Any]
                 let watts = (details?["Watts"] as? NSNumber)?.intValue
                 items[.charging] = .ok(watts.map { L("Charger detected · \($0) W", "Chargeur détecté · \($0) W") } ?? L("Charger detected", "Chargeur détecté"))
-                DiagnosticLog.shared.log("ports", "chargeur branché · \(details ?? [:])")
+                // Puissance seulement : le dictionnaire complet contient le numéro de série de l'adaptateur.
+                DiagnosticLog.shared.log("ports", "chargeur branché · \(watts.map(String.init) ?? "?") W")
             }
             wasOnAC = onAC
         }
-        if items[.headphones] == .waiting, let output = AudioDevices.defaultDevice(input: false) {
+        if items[.headphones] == .waiting, let output = AudioDevices.defaultDevice(input: false, log: false) {
             if output.isHeadphones && !initialHeadphones {
                 items[.headphones] = .ok(L("Headphones detected", "Casque détecté"))
             }
@@ -194,8 +202,9 @@ final class PortsMonitor: ObservableObject {
     fileprivate func displayAdded(_ id: CGDirectDisplayID) {
         guard CGDisplayIsBuiltin(id) == 0, items[.video] == .waiting else { return }
         let name = NSScreen.screens.first { ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == id }?.localizedName
-        items[.video] = .ok(L("Display detected", "Écran détecté") + (name.map { " · \($0)" } ?? ""))
-        DiagnosticLog.shared.log("ports", "écran ajouté : \(id) \(name ?? "")")
+        items[.video] = .needsCableAnswer(L("Display detected", "Écran détecté") + (name.map { " · \($0)" } ?? ""))
+        // Sans le nom : celui d'un iPad ou d'un téléviseur peut contenir le nom d'une personne.
+        DiagnosticLog.shared.log("ports", "écran ajouté : \(id)")
     }
 
     private func checkSDCard() {
@@ -243,7 +252,7 @@ struct PortsTestView: View {
         AmanCard {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Label(L("USB-C / Thunderbolt ports", "Ports USB-C / Thunderbolt"), systemImage: "cable.connector").font(.headline)
+                    Label(profile.thunderboltPorts == nil ? L("USB ports", "Ports USB") : L("USB-C / Thunderbolt ports", "Ports USB-C / Thunderbolt"), systemImage: "cable.connector").font(.headline)
                     InfoButton(L("Any USB device works (key, mouse, phone cable…), with an adapter if needed. Each port is recognized by its position: plugging the same key into another port validates that port.",
                                  "N'importe quel périphérique USB convient (clé, souris, câble de téléphone…), avec un adaptateur si besoin. Chaque port est reconnu par sa position : la même clé branchée dans un autre port valide cet autre port."))
                     Spacer()
@@ -252,7 +261,7 @@ struct PortsTestView: View {
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     } else {
-                        Text(L("\(monitor.ports.count) tested", "\(monitor.ports.count) testé(s)")).foregroundStyle(.secondary)
+                        Text(L("\(seenPortCount) tested", "\(seenPortCount) testé(s)")).foregroundStyle(.secondary)
                     }
                 }
                 if let total = profile.thunderboltPorts {
@@ -275,7 +284,7 @@ struct PortsTestView: View {
                 }
                 ForEach(monitor.ports) { hit in
                     HStack(spacing: 8) {
-                        if Self.portNumber(hit) != nil {
+                        if countsAsMacPort(hit) {
                             Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                             Text(hit.label + L(": ", " : ") + hit.device)
                             if let speed = hit.speed { Text(speed).foregroundStyle(.secondary) }
@@ -319,7 +328,14 @@ struct PortsTestView: View {
 
     /// Connecteurs du Mac effectivement vus.
     private var seenPortCount: Int {
-        PortsTally.filledSlots(portNumbers: monitor.ports.map(Self.portNumber), total: profile.thunderboltPorts ?? monitor.ports.count).count
+        guard let total = profile.thunderboltPorts else { return monitor.ports.filter { !$0.behindHub }.count }
+        return PortsTally.filledSlots(portNumbers: monitor.ports.map(Self.portNumber), total: total).count
+    }
+
+    /// Mac au nombre de ports connu : port USB-C numéroté. Sinon (iMac, Mac mini… avec des ports USB-A, sans numéro) :
+    /// tout port du Mac, sans concentrateur entre les deux.
+    private func countsAsMacPort(_ hit: PortsMonitor.PortHit) -> Bool {
+        profile.thunderboltPorts == nil ? !hit.behindHub : Self.portNumber(hit) != nil
     }
 
     private func itemRow(_ item: PortsMonitor.Item) -> some View {
@@ -338,6 +354,10 @@ struct PortsTestView: View {
             switch state {
             case .ok:
                 StatusPill(.good, text: L("Detected", "Détecté"))
+            case .needsCableAnswer(let detail):
+                Button(L("No, Wirelessly", "Non, sans fil")) { monitor.items[item] = .waiting }
+                Button(L("Yes, with a Cable", "Oui, par câble")) { monitor.items[item] = .ok(detail) }
+                    .buttonStyle(.borderedProminent)
             case .skipped:
                 Button(L("Undo", "Annuler")) { monitor.items[item] = .waiting }
                 StatusPill(.notTested)
@@ -368,6 +388,9 @@ struct PortsTestView: View {
 
     private func hint(_ item: PortsMonitor.Item, _ state: PortsMonitor.ItemState) -> String {
         if case .ok(let detail) = state { return detail }
+        if case .needsCableAnswer(let detail) = state {
+            return detail + ". " + L("Is it connected with a cable?", "Est-il branché par un câble ?")
+        }
         switch item {
         case .charging: return L("Unplug the charger, then plug it back in.", "Débranchez le chargeur, puis rebranchez-le.")
         case .video: return L("Connect an external display.", "Branchez un écran externe.")
@@ -411,11 +434,10 @@ struct PortsTestView: View {
             switch state {
             case .ok(let detail): tested.append(title(item) + L(": ", " : ") + detail)
             case .notWorking: notWorking.append(title(item))
-            case .skipped, .waiting: untested.append(title(item))
+            case .skipped, .waiting, .needsCableAnswer: untested.append(title(item))
             }
         }
         if monitor.portsNotWorking { notWorking.append(L("A USB-C port", "Un port USB-C")) }
-        let portNumbers = monitor.ports.map(Self.portNumber)
         if let total = profile.thunderboltPorts, seenPortCount < total, !monitor.portsNotWorking {
             let missing = total - seenPortCount
             // Case « Je n'ai pas de périphérique USB » : la raison figure dans le rapport, le verdict reste le même
@@ -424,33 +446,9 @@ struct PortsTestView: View {
                             ? L("\(missing) USB-C port(s) (no device available)", "\(missing) port(s) USB-C (aucun périphérique disponible)")
                             : L("\(missing) USB-C port(s)", "\(missing) port(s) USB-C"))
         }
-
-        let portsText: String = {
-            if let total = profile.thunderboltPorts {
-                return L("\(min(seenPortCount, total)) of \(total) USB-C ports tested", "\(min(seenPortCount, total)) ports USB-C sur \(total) testés")
-            }
-            return L("\(seenPortCount) port(s) tested", "\(seenPortCount) port(s) testé(s)")
-        }()
         let okItems = monitor.items.values.filter { if case .ok = $0 { return true } else { return false } }.count
-        let summary = portsText + (okItems > 0 ? " · " + L("\(okItems) other connector(s)", "\(okItems) autre(s) connecteur(s)") : "")
-        var details = tested
-        if !untested.isEmpty { details.append(L("Not tested: ", "Non testés : ") + untested.joined(separator: ", ")) }
-        if !notWorking.isEmpty { details.append(L("Does not react: ", "Ne réagit pas : ") + notWorking.joined(separator: ", ")) }
-
-        if !notWorking.isEmpty {
-            finish(TestResult(test: .ports, outcome: .failed, provenance: .userObserved, summary: summary, details: details))
-        } else if tested.isEmpty {
-            finish(.notTested(.ports, reason: monitor.portsSkipped
-                              ? L("No USB device available", "Aucun périphérique USB disponible")
-                              : L("No connector tested", "Aucun connecteur testé")))
-        } else if let total = profile.thunderboltPorts,
-                  case .partial(let seen, let expected) = PortsTally.verdict(portNumbers: portNumbers, total: total, anyDead: false) {
-            // Une partie seulement des ports du Mac a été vue : pas de vert avec un test partiel (B4.1).
-            finish(TestResult(test: .ports, outcome: .passed, status: .watch, provenance: .measuredAuto,
-                              summary: PortsTally.partialText(seen: seen, total: expected) + " " + summary, details: details))
-        } else {
-            // Un connecteur non testé n'est pas défectueux : il figure dans les détails, pas dans le verdict.
-            finish(TestResult(test: .ports, outcome: .passed, provenance: .measuredAuto, summary: summary, details: details))
-        }
+        finish(PortsTally.result(total: profile.thunderboltPorts, portNumbers: monitor.ports.map(Self.portNumber),
+                                 directPorts: monitor.ports.filter { !$0.behindHub }.count, otherConnectors: okItems,
+                                 noDevice: monitor.portsSkipped, tested: tested, untested: untested, notWorking: notWorking))
     }
 }

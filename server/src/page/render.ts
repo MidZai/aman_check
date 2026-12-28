@@ -323,7 +323,7 @@ ${summary ? `<div class="n">${esc(summary)}</div>` : ""}${r && st !== "notTested
 
 function row_(x: ReportMeasurement, p: Pack, withMethod = false): string {
   const info = p.metrics[x.id as keyof typeof p.metrics];
-  const label = info?.label ?? p.statuses.info.label;
+  const label = x.title || (info?.label ?? p.statuses.info.label);
   const judged = info?.isJudged || x.value == null || x.status === "manualRequired";
   const notes = [x.detail, x.note].filter(Boolean).map((t) => esc(t)).join(" · ");
   return `<div class="row"><div class="l"><span class="k">${esc(label)}</span>${judged ? status(x.status, p) : ""}</div>

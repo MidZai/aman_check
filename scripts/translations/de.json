@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "Eine Firmenverwaltung kann auch auf andere Weise verborgen werden, die hier nicht erkannt wird.",
 "The /etc/hosts file redirects {0}.": "Die Datei /etc/hosts leitet {0} um.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Das kann eine Firmenverwaltung (MDM) verbergen. Lassen Sie den Mac vor dem Kauf löschen und verbinden Sie ihn dann im Systemassistenten mit dem Internet: Es darf keine Organisation erscheinen.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check weiß noch nicht, welche Sensoren die Temperatur dieses Prozessors messen."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check weiß noch nicht, welche Sensoren die Temperatur dieses Prozessors messen.",
+"USB ports": "USB-Anschlüsse",
+"No, Wirelessly": "Nein, drahtlos",
+"Yes, with a Cable": "Ja, per Kabel",
+"Is it connected with a cable?": "Ist es per Kabel verbunden?",
+"Drive in good health": "Laufwerk in gutem Zustand",
+"Drive power-on hours": "Betriebsstunden des Laufwerks",
+"Data written to the drive": "Auf das Laufwerk geschriebene Daten",
+"Drive temperature": "Laufwerkstemperatur",
+"Drive model": "Laufwerksmodell",
+"Not reported by this drive.": "Von diesem Laufwerk nicht angegeben.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "Dieses Laufwerk stellt macOS seine Zustandsdaten (S.M.A.R.T.) nicht bereit."
 }

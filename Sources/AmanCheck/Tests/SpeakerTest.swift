@@ -24,6 +24,8 @@ struct SpeakerTestView: View {
     @State private var progressTimer: Timer?
     @State private var quizSides: [ToneGenerator.Side] = []
     @State private var answers: [Bool] = []
+    /// Un son du test est sorti ailleurs que sur les haut-parleurs du Mac : les réponses ne disent rien d'eux.
+    @State private var playedElsewhere = false
 
     private static let rounds = 3
     /// Silence avant chaque manche (retour Reddit : les sons s'enchaînaient trop vite pour situer le côté).
@@ -159,9 +161,16 @@ struct SpeakerTestView: View {
         output = AudioDevices.defaultDevice(input: false)
     }
 
+    /// Relit la sortie juste avant et après chaque son : un casque peut être branché en cours de test.
+    private func noteOutput() {
+        refreshOutput()
+        if let output, !output.isInternalSpeakers { playedElsewhere = true }
+    }
+
     /// Étape 1 : le balayage sur les deux haut-parleurs, avec sa barre de progression ; le quiz suit seul.
     private func playSweep(thenQuiz: Bool = true) {
-        refreshOutput()
+        if thenQuiz { playedElsewhere = false }
+        noteOutput()
         if thenQuiz { stage = .sweep }
         playing = true
         sweepProgress = 0
@@ -201,8 +210,10 @@ struct SpeakerTestView: View {
     private func playQuiz() {
         guard case .quiz(let round) = stage, !busy else { return }
         playing = true
+        noteOutput()
         generator.play(.pips, side: quizSides[round]) {
             playing = false
+            noteOutput()
         }
     }
 
@@ -221,8 +232,9 @@ struct SpeakerTestView: View {
         pendingRound?.cancel()
         pendingRound = nil
         generator.stop()
-        // Une sortie externe ne dit rien des haut-parleurs du Mac : non testé, à refaire sans le périphérique.
-        if let output, !output.isBuiltIn {
+        // Une sortie externe, prise casque comprise, ne dit rien des haut-parleurs du Mac : non testé, à refaire sans elle.
+        noteOutput()
+        if playedElsewhere {
             finish(TestResult.notTested(.speakers, reason: AudioDeviceText.externalDeviceReason))
             return
         }

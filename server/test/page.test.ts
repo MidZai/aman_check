@@ -14,6 +14,17 @@ async function published(options: Parameters<typeof reportBytes>[0] = {}) {
 const FORBIDDEN = ["certifi", "garanti", "authentifi", "infalsifiable", "100 % fonctionnel", "grade a", "testé et approuvé", "warrant", "certified", "authenticated"];
 
 describe("Page publique (§7)", () => {
+  it("titre propre à une mesure (« État du disque ») affiché à la place du libellé du catalogue", async () => {
+    const pub = await published({ mutate: (r) => {
+      const m = r.measurements.find((x: any) => x.id.startsWith("storage.") && x.status !== "info");
+      m.title = "État du disque Fusion"; m.status = "watch"; m.value ??= { text: { _0: "80 %" } };
+    } });
+    const html = await (await call(`/r/${pub.publicId}?lang=fr`)).text();
+    // Section Batterie et SSD ou détails avancés, et liste « À vérifier avant l'achat ».
+    expect(html).toContain('<span class="k">État du disque Fusion</span>');
+    expect(html).toContain('<span class="v">État du disque Fusion');
+  });
+
   it("état Valide : bandeau neutre (jamais vert), contenu dans l'ordre, sans note globale", async () => {
     const pub = await published({ serial: "Q2XD" });
     const res = await call(`/r/${pub.publicId}`, { headers: { "Accept-Language": "fr-FR,fr;q=0.9" } });

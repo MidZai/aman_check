@@ -88,7 +88,7 @@ export function toCheck(report: ConditionReport, pack: Pack): Point[] {
     if (!info || !FOLLOW_UP.has(m.status)) continue;
     // Détails avancés non disponibles : pas de quoi alerter l'acheteur.
     if (info.level === "advanced" && (m.status === "unavailable" || m.status === "notTested")) continue;
-    points.push({ key: m.id, status: m.status, title: `${info.label}${pack.chrome.colon}${displayText(m, pack)}`, detail: m.note ?? m.detail ?? null });
+    points.push({ key: m.id, status: m.status, title: `${m.title || info.label}${pack.chrome.colon}${displayText(m, pack)}`, detail: m.note ?? m.detail ?? null });
   }
   const untested: string[] = [];
   for (const test of report.plannedTests) {

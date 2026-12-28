@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "企业管理还可能通过其他方式隐藏，此处无法检测。",
 "The /etc/hosts file redirects {0}.": "/etc/hosts 文件重定向了 {0}。",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "这可能隐藏了企业管理（MDM）。购买前，请让卖家抹掉这台 Mac，然后在设置助理中连接互联网：不应出现任何组织。",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check 尚不清楚哪些传感器测量此处理器的温度。"
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check 尚不清楚哪些传感器测量此处理器的温度。",
+"USB ports": "USB 端口",
+"No, Wirelessly": "否，无线连接",
+"Yes, with a Cable": "是，使用线缆",
+"Is it connected with a cable?": "是否通过线缆连接？",
+"Drive in good health": "磁盘健康状况良好",
+"Drive power-on hours": "磁盘通电时间",
+"Data written to the drive": "磁盘写入数据量",
+"Drive temperature": "磁盘温度",
+"Drive model": "磁盘型号",
+"Not reported by this drive.": "此磁盘未提供。",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "此磁盘未向 macOS 提供健康数据 (S.M.A.R.T.)。"
 }

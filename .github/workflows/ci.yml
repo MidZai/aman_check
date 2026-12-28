@@ -1,15 +1,57 @@
 name: CI
 
+# Une seule exécution par commit : les branches passent par leur pull request (les machines macOS sont rares).
 on:
   push:
+    branches: [main]
+    tags: ["v*"]
   pull_request:
+
+# Un nouveau commit remplace l'exécution en attente du précédent.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
-    runs-on: macos-26
+    # Machine Intel : moins demandée que les arm64, qui restent parfois sans réponse. La version produite est universelle.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: Build
         run: swift build
       - name: Test
         run: scripts/test.sh
+      # Version universelle à essayer sur un vrai Mac, signée ad hoc. Ce n'est pas une version publiée.
+      - name: Package (universal, ad hoc)
+        run: |
+          BASE="$(sed -n 's/^VERSION="${VERSION:-\(.*\)}"$/\1/p' build_app.sh)"
+          VERSION="$BASE-test.$GITHUB_RUN_NUMBER" UNIVERSAL=1 ./build_app.sh
+          ./scripts/make-dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aman-Check-test
+          path: dist/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  server-and-translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translations
+        run: python3 scripts/gen_translations.py --check && python3 scripts/extract_strings.py --missing
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Server
+        working-directory: server
+        run: |
+          npm ci
+          npm run typecheck
+          npm test

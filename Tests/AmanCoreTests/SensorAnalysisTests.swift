@@ -139,6 +139,8 @@ struct SensorGuidedTests {
         let bySleep = SensorTests.lidResult(LidObservation(stateReadable: false, slept: true, woke: true), screenReacted: nil)
         #expect(bySleep?.status == .good)
         #expect(bySleep?.provenance == .measuredAuto)
+        // Veille par inactivité alors que l'état du capot, lisible, n'a pas changé : aucune conclusion.
+        #expect(SensorTests.lidResult(LidObservation(stateReadable: true, slept: true, woke: true), screenReacted: nil) == nil)
         // Fermé sans réouverture vue : pas encore de conclusion.
         #expect(SensorTests.lidResult(LidObservation(stateReadable: true, sawClosed: true), screenReacted: nil) == nil)
     }

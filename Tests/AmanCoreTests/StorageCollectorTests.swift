@@ -56,6 +56,7 @@ extension StorageCollectorTests {
         let measurements = StorageCollector.measurements(reading)
         #expect(measurements.first { $0.id == MetricID.storageHealth }?.label == L("Drive health", "État du disque"))
         #expect(measurements.first { $0.id == MetricID.storagePercentageUsed }?.label == L("Drive wear", "Usure du disque"))
+        #expect(measurements.allSatisfy { !$0.label.contains("SSD") && $0.note?.contains("SSD") != true })
         #expect(measurements.first { $0.id == MetricID.storageModel }?.note?.contains("Drive disk0") == true)
     }
 }

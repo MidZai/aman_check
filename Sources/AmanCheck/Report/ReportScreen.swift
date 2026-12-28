@@ -107,7 +107,7 @@ struct ReportScreen: View {
                     ReportExporter.preview(report, detailed: detailed, archive: archive, logo: logo)
                 }
                 Button(L("Export as JSON…", "Exporter en JSON…")) {
-                    ReportExporter.exportJSON(report, archive: archive)
+                    publisher.exportJSON(report)
                 }
             } footer: {
                 Text(Level2Text.nothingSentWithoutConsent)
@@ -116,7 +116,7 @@ struct ReportScreen: View {
             }
             if PublishClient.isAvailable {
                 VerifiableReportSection(report: report, detailed: detailed)
-                PreviousPublicationsSection(currentReportID: report.reportID)
+                PreviousPublicationsSection(currentPublicID: publisher.publication(for: report.reportID)?.publicId)
             }
         }
         .formStyle(.grouped)

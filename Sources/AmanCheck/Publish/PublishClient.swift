@@ -76,12 +76,18 @@ struct PublishClient: Sendable {
 
     /// `POST /v1/reports` : les octets exacts du rapport. Une nouvelle tentative avec les mêmes octets
     /// renvoie la même publication, sans débit supplémentaire.
-    func publish(reportBytes: Data, licenseKey: String) async throws -> PublishResponse {
+    /// `previous` : dernière publication faite depuis ce Mac et son jeton de gestion. C'est la preuve qu'il s'agit du même
+    /// Mac (republication gratuite, ancienne page « Remplacé ») sans envoyer d'identifiant matériel.
+    func publish(reportBytes: Data, licenseKey: String, previous: (publicId: String, manageToken: String)?) async throws -> PublishResponse {
         var request = URLRequest(url: baseURL.appendingPathComponent("v1/reports"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(licenseKey)", forHTTPHeaderField: "Authorization")
         request.setValue(appVersion, forHTTPHeaderField: "X-App-Version")
+        if let previous {
+            request.setValue(previous.publicId, forHTTPHeaderField: "X-Previous-Publication")
+            request.setValue(previous.manageToken, forHTTPHeaderField: "X-Previous-Token")
+        }
         request.httpBody = reportBytes
         return try await send(request)
     }

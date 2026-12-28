@@ -363,6 +363,15 @@ struct AudioDeviceTextTests {
         #expect(AudioDeviceText.category(isBuiltIn: false, input: true) == L("External microphone", "Micro externe"))
         #expect(AudioDeviceText.category(isBuiltIn: true, input: false) == L("Built-in speakers", "Haut-parleurs intégrés"))
         #expect(AudioDeviceText.category(isBuiltIn: false, input: false) == L("External output", "Sortie externe"))
+        // Prise casque : périphérique « intégré », mais ni les haut-parleurs ni le micro du Mac.
+        let code = AudioDeviceText.code
+        #expect(AudioDeviceText.isMacSpeakers(isBuiltIn: true, dataSource: code("ispk")))
+        #expect(AudioDeviceText.isMacSpeakers(isBuiltIn: true, dataSource: nil))
+        #expect(!AudioDeviceText.isMacSpeakers(isBuiltIn: true, dataSource: code("hdpn")))
+        #expect(!AudioDeviceText.isMacSpeakers(isBuiltIn: false, dataSource: nil))
+        #expect(AudioDeviceText.isMacMicrophone(isBuiltIn: true, dataSource: code("imic")))
+        #expect(!AudioDeviceText.isMacMicrophone(isBuiltIn: true, dataSource: code("emic")))
+        #expect(!AudioDeviceText.isMacMicrophone(isBuiltIn: false, dataSource: nil))
         #expect(AudioDeviceText.externalDeviceReason == L("An external audio device was in use: disconnect it and run the test again.",
                                                            "Un périphérique audio externe était utilisé : débranchez-le et relancez le test."))
     }
@@ -376,14 +385,35 @@ struct PortsTallyTests {
         #expect(PortsTally.hubHint == L("Plug the device directly into the Mac, without a hub.", "Branchez l'appareil directement sur le Mac, sans concentrateur."))
     }
 
-    @Test("Réussi seulement si tous les ports attendus ont été vus ; partiel sans port mort = à surveiller")
+    private func result(total: Int?, ports: [Int?] = [], direct: Int = 0, others: Int = 0, noDevice: Bool = false,
+                        notWorking: [String] = []) -> TestResult {
+        PortsTally.result(total: total, portNumbers: ports, directPorts: direct, otherConnectors: others, noDevice: noDevice,
+                          tested: [], untested: [], notWorking: notWorking)
+    }
+
+    @Test("Bon seulement si tous les ports attendus ont été vus ; partiel sans port mort = à surveiller")
     func verdict() {
-        #expect(PortsTally.verdict(portNumbers: [1, 2, 3, 4], total: 4, anyDead: false) == .complete)
-        #expect(PortsTally.verdict(portNumbers: [1, 2], total: 4, anyDead: false) == .partial(seen: 2, total: 4))
-        #expect(PortsTally.verdict(portNumbers: [1, nil, nil], total: 2, anyDead: false) == .partial(seen: 1, total: 2))
-        #expect(PortsTally.verdict(portNumbers: [1, 2], total: 4, anyDead: true) == .failed)
-        #expect(PortsTally.verdict(portNumbers: [], total: 4, anyDead: false) == .none)
+        #expect(result(total: 4, ports: [1, 2, 3, 4]).status == .good)
+        #expect(result(total: 4, ports: [1, 2]).status == .watch)
+        #expect(result(total: 2, ports: [1, nil, nil]).status == .watch)
+        #expect(result(total: 4, ports: [1, 2], notWorking: ["USB-C"]).status == .problem)
+        #expect(result(total: 4).status == .notTested)
         #expect(PortsTally.partialText(seen: 2, total: 4) == L("2 of 4 ports tested.", "2 ports testés sur 4."))
+    }
+
+    @Test("Un casque ou un écran seul ne valide pas les ports USB")
+    func otherConnectorAloneIsNotGood() {
+        #expect(result(total: 4, others: 1).status == .watch)
+        #expect(result(total: nil, others: 1).status == .watch)
+        #expect(result(total: 4, ports: [1, 2, 3, 4], others: 1).status == .good)
+        // Vu seulement derrière un concentrateur : aucun port du Mac n'est prouvé.
+        #expect(result(total: 4, ports: [nil], direct: 1).status == .notTested)
+    }
+
+    @Test("Mac de bureau, nombre de ports inconnu : un port USB du Mac vu sans concentrateur suffit")
+    func unknownPortCount() {
+        #expect(result(total: nil, ports: [nil], direct: 1).status == .good)
+        #expect(result(total: nil, ports: [nil], direct: 0).status == .notTested)
     }
 }
 

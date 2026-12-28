@@ -223,8 +223,9 @@ public struct LidObservation: Sendable, Equatable {
         self.woke = woke
     }
 
-    /// Fermeture et réouverture vues par l'app, sans rien demander à la personne.
-    public var detected: Bool { (sawClosed && sawOpened) || (slept && woke) }
+    /// Fermeture et réouverture vues par l'app, sans rien demander à la personne. Quand l'état du capot est lisible,
+    /// lui seul compte : une veille peut venir de l'inactivité, capot ouvert.
+    public var detected: Bool { stateReadable ? sawClosed && sawOpened : slept && woke }
 }
 
 public enum SensorTests {

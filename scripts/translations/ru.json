@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "Корпоративное управление можно скрыть и другими способами, которые здесь не обнаруживаются.",
 "The /etc/hosts file redirects {0}.": "Файл /etc/hosts перенаправляет {0}.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Это может скрывать корпоративное управление (MDM). Перед покупкой попросите стереть Mac, затем подключите его к интернету в Ассистенте настройки: никакая организация не должна появиться.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check пока не знает, какие датчики измеряют температуру этого процессора."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check пока не знает, какие датчики измеряют температуру этого процессора.",
+"USB ports": "Порты USB",
+"No, Wirelessly": "Нет, без провода",
+"Yes, with a Cable": "Да, кабелем",
+"Is it connected with a cable?": "Он подключён кабелем?",
+"Drive in good health": "Диск в хорошем состоянии",
+"Drive power-on hours": "Наработка диска",
+"Data written to the drive": "Записано на диск",
+"Drive temperature": "Температура диска",
+"Drive model": "Модель диска",
+"Not reported by this drive.": "Этот диск не сообщает эти данные.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "Этот диск не передаёт macOS данные о своём состоянии (S.M.A.R.T.)."
 }

@@ -791,5 +791,16 @@
 "Company management can be hidden in other ways, which are not detected here.": "Quản lý doanh nghiệp có thể bị che giấu bằng những cách khác không được phát hiện ở đây.",
 "The /etc/hosts file redirects {0}.": "Tệp /etc/hosts chuyển hướng {0}.",
 "This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "Điều này có thể che giấu quản lý doanh nghiệp (MDM). Trước khi mua, hãy yêu cầu xóa máy Mac, rồi kết nối Internet trong Trợ lý thiết lập: không được có tổ chức nào hiện ra.",
-"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check chưa biết cảm biến nào đo nhiệt độ của bộ xử lý này."
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "Aman Check chưa biết cảm biến nào đo nhiệt độ của bộ xử lý này.",
+"USB ports": "Cổng USB",
+"No, Wirelessly": "Không, kết nối không dây",
+"Yes, with a Cable": "Có, bằng cáp",
+"Is it connected with a cable?": "Màn hình có được kết nối bằng cáp không?",
+"Drive in good health": "Ổ đĩa khỏe mạnh",
+"Drive power-on hours": "Số giờ bật ổ đĩa",
+"Data written to the drive": "Dữ liệu đã ghi vào ổ đĩa",
+"Drive temperature": "Nhiệt độ ổ đĩa",
+"Drive model": "Model ổ đĩa",
+"Not reported by this drive.": "Ổ đĩa này không cung cấp.",
+"This drive does not expose its health data (S.M.A.R.T.) to macOS.": "Ổ đĩa này không cung cấp dữ liệu sức khỏe (S.M.A.R.T.) cho macOS."
 }

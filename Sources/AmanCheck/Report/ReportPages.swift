@@ -324,7 +324,7 @@ struct ReportPage: View {
             let hours = report.measurement(MetricID.storagePowerOnHours)
             let written = report.measurement(MetricID.storageDataWritten)
             let wear = report.measurement(MetricID.storagePercentageUsed)
-            keyCard(L("SSD", "SSD"), value: ssd.displayText,
+            keyCard(ssd.title == nil ? L("SSD", "SSD") : L("Disk", "Disque"), value: ssd.displayText,
                     detail: [hours?.value == nil ? nil : L("\(hours!.displayText) powered on", "\(hours!.displayText) sous tension"),
                              written?.value == nil ? nil : L("\(written!.displayText) written", "\(written!.displayText) écrits"),
                              wear?.value == nil ? nil : L("wear \(wear!.displayText)", "usure \(wear!.displayText)")].compactMap { $0 }.joined(separator: " · "),

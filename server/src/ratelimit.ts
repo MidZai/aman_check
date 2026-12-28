@@ -23,8 +23,10 @@ export async function allow(db: D1Database, bucket: string, limit: number, windo
 }
 
 export async function ipBucket(env: Env, request: Request): Promise<string> {
+  // Sans secret, le hachage d'une adresse IP se retrouve par force brute : mieux vaut une erreur visible au déploiement.
+  if (!env.IP_HASH_SECRET) throw new Error("IP_HASH_SECRET manquant (wrangler secret put IP_HASH_SECRET)");
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
-  return `ip:${(await hmacHex(env.IP_HASH_SECRET || "aman-check", ip)).slice(0, 32)}`;
+  return `ip:${(await hmacHex(env.IP_HASH_SECRET, ip)).slice(0, 32)}`;
 }
 
 /** Purge des fenêtres de plus d'une heure (tâche planifiée). */
