@@ -34,6 +34,27 @@ struct SensorAnalysisTests {
         #expect(SensorAnalysis.averageTemperature([]) == nil)
     }
 
+    @Test("Sondes du processeur selon la puce : seules les M1 et M2 sont identifiées")
+    func temperatureSource() {
+        #expect(CPUTemperatureSource.detect(isAppleSilicon: false, brand: "Intel(R) Core(TM) i9-9980HK CPU @ 2.40GHz") == .intel)
+        #expect(CPUTemperatureSource.detect(isAppleSilicon: false, brand: nil) == .intel)
+        for brand in ["Apple M1", "Apple M1 Ultra", "Apple M2", "Apple M2 Pro"] {
+            #expect(CPUTemperatureSource.detect(isAppleSilicon: true, brand: brand) == .appleSiliconCores, "\(brand)")
+        }
+        for brand in ["Apple M3", "Apple M4 Max", "Apple M5", "Apple M10", "Apple M21", "Apple A18 Pro", "VirtualApple @ 2.50GHz", "", nil] {
+            #expect(CPUTemperatureSource.detect(isAppleSilicon: true, brand: brand) == .unidentified, "\(brand ?? "nil")")
+        }
+    }
+
+    @Test("Puce aux sondes non identifiées : non disponible, même si une valeur a été lue ; ventilateurs gardés")
+    func unidentifiedTemperature() {
+        let r = SensorReading(smcAvailable: true, fanCount: 1, fanSpeeds: [1500], cpuTemperature: 48, cpuTemperatureSource: .unidentified)
+        let m = SensorAnalysis.measurements(r, expectsFan: true)
+        #expect(find(m, MetricID.cpuTemperature)?.status == .unavailable)
+        #expect(find(m, MetricID.cpuTemperature)?.value == nil)
+        #expect(find(m, MetricID.fanSpeed)?.value == .int(1500))
+    }
+
     @Test("Mac avec ventilateurs : nombre, vitesses, température, rien de vert sans jugement")
     func normalReading() {
         let r = SensorReading(smcAvailable: true, fanCount: 2, fanSpeeds: [3341, 3085], cpuTemperature: 62.05, method: "AppleSMC · FNum")

@@ -783,5 +783,13 @@
 "Veridis Go Website…": "Veridis Go の Web サイト…",
 "Erase all guided test results?": "ガイド付きテストの結果をすべて消去しますか？",
 "This model was sold under two years, and nothing on this Mac proves which one.": "このモデルは 2 つの年式で販売されており、どちらの年式かを証明する情報がこの Mac にはありません。",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "番号付きの 12 個のゾーンが Touch Bar 全体に表示されます。指で 1 つずつ触れると、ここと Touch Bar で緑色になります。サウンド、明るさ、Siri のボタンはテスト後に元に戻ります。"
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "番号付きの 12 個のゾーンが Touch Bar 全体に表示されます。指で 1 つずつ触れると、ここと Touch Bar で緑色になります。サウンド、明るさ、Siri のボタンはテスト後に元に戻ります。",
+"Apple enrollment servers": "Appleの登録サーバ",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "すべてのMacは、企業や学校の所有かどうかをAppleのサーバに問い合わせます。/etc/hostsファイルでこれをブロックすると、企業管理が隠れます。",
+"The /etc/hosts file could not be read.": "/etc/hostsファイルを読み取れませんでした。",
+"No redirection in the /etc/hosts file.": "/etc/hostsファイルにリダイレクトはありません。",
+"Company management can be hidden in other ways, which are not detected here.": "企業管理は別の方法でも隠すことができ、それらはここでは検出されません。",
+"The /etc/hosts file redirects {0}.": "/etc/hostsファイルが{0}をリダイレクトしています。",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "企業管理（MDM）が隠れている可能性があります。購入前にMacを消去してもらい、設定アシスタントでインターネットに接続してください。組織名が表示されなければ問題ありません。",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "このプロセッサの温度を測るセンサーを、Aman Checkはまだ特定できていません。"
 }

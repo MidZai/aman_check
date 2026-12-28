@@ -203,6 +203,45 @@ public enum SecurityAnalysis {
                            display: checkYourself, note: mdmLimit)
     }
 
+    // MARK: Serveurs d'inscription d'Apple (/etc/hosts)
+
+    /// Serveurs qu'un Mac interroge pour savoir s'il appartient à une organisation. Les trois premiers sont documentés
+    /// par Apple (support.apple.com/101555) ; le dernier est cité par les méthodes de contournement publiées.
+    public static let enrollmentHosts = ["deviceenrollment.apple.com", "iprofiles.apple.com", "mdmenrollment.apple.com", "acmdm.apple.com"]
+
+    /// Contenu de `/etc/hosts` (lisible sans mot de passe) ; `nil` : fichier illisible.
+    /// Un Mac normal n'y mentionne jamais ces serveurs : toute entrée est un signal, quelle que soit l'adresse.
+    /// Seuls les noms des serveurs d'Apple sont gardés, jamais le reste du fichier.
+    public static func enrollmentServers(hostsFile: String?, now: Date = Date()) -> Measurement {
+        let id = MetricID.enrollmentServers
+        let method = "/etc/hosts"
+        guard let hostsFile else {
+            return .unavailable(id, note: L("The /etc/hosts file could not be read.", "Le fichier /etc/hosts n'a pas pu être lu."), method: method)
+        }
+        var redirected: Set<String> = []
+        for line in hostsFile.split(whereSeparator: \.isNewline) {
+            // « adresse nom [nom…] # commentaire »
+            let entry = line.prefix { $0 != "#" }.split(whereSeparator: \.isWhitespace)
+            for name in entry.dropFirst() {
+                let host = name.lowercased()
+                redirected.insert(host.hasSuffix(".") ? String(host.dropLast()) : host)
+            }
+        }
+        let found = enrollmentHosts.filter(redirected.contains)
+        if found.isEmpty {
+            // Une information neutre, pas un point fort : d'autres contournements ne laissent rien ici.
+            return Measurement(id: id, value: .text("none"), status: .info, method: method, collectedAt: now, display: noSignal,
+                               detail: L("No redirection in the /etc/hosts file.", "Aucune redirection dans le fichier /etc/hosts."),
+                               note: L("Company management can be hidden in other ways, which are not detected here.",
+                                       "La gestion par une entreprise peut être masquée par d'autres moyens, non détectés ici."))
+        }
+        let names = found.joined(separator: ", ")
+        return Measurement(id: id, value: .text(names), status: .watch, method: method, collectedAt: now, display: signalDetected,
+                           detail: L("The /etc/hosts file redirects \(names).", "Le fichier /etc/hosts redirige \(names)."),
+                           note: L("This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.",
+                                   "Cela peut masquer une gestion par une entreprise (MDM). Avant l'achat, faites effacer le Mac, puis connectez-le à Internet dans l'assistant de configuration : aucune organisation ne doit apparaître."))
+    }
+
     // MARK: Mot de passe firmware
 
     /// Lecture impossible sans droits administrateur (Intel) ; sans objet sur puce Apple.

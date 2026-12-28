@@ -346,19 +346,20 @@ private struct VerdictBanner: View {
     }
 }
 
-/// Verrouillages en liste compacte : une ligne par contrôle (iCloud, compte Apple, MDM, mot de passe firmware).
+/// Verrouillages en liste compacte : une ligne par contrôle (iCloud, compte Apple, MDM, serveurs d'inscription, mot de passe firmware).
 /// Un verrou actif est déjà remonté en rouge en tête de page (blocage) : ici, pas besoin de grandes tuiles.
 /// Une donnée absente n'est jamais verte.
 private struct KeyLocksPanel: View {
     @EnvironmentObject var controller: CheckController
 
-    private static let order = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.firmwarePassword]
+    private static let order = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.enrollmentServers, MetricID.firmwarePassword]
 
     private func symbol(_ id: String) -> String {
         switch id {
         case MetricID.activationLock: return "icloud"
         case MetricID.appleAccount: return "person.crop.circle"
         case MetricID.mdm: return "building.2"
+        case MetricID.enrollmentServers: return "network"
         default: return "key"
         }
     }

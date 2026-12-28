@@ -45,7 +45,7 @@ struct Catalog: Encodable {
     let sectionOrder = MetricSection.allCases.map(\.rawValue)
     let testOrder = TestID.allCases.map(\.rawValue)
     let blockers = [MetricID.activationLock, MetricID.mdm, MetricID.virtualMachine]
-    let lockIDs = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.firmwarePassword]
+    let lockIDs = [MetricID.activationLock, MetricID.appleAccount, MetricID.mdm, MetricID.enrollmentServers, MetricID.firmwarePassword]
     let severity = Dictionary(uniqueKeysWithValues: CheckStatus.allCases.map { ($0.rawValue, $0.severity) })
     let languages: [String: LanguagePack]
 }

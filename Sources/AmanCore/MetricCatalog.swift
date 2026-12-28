@@ -7,6 +7,7 @@ public enum MetricID {
     public static let activationLock = "security.activation_lock"
     public static let appleAccount = "security.apple_account"
     public static let mdm = "security.mdm"
+    public static let enrollmentServers = "security.enrollment_servers"
     public static let firmwarePassword = "security.firmware_password"
     // Sécurité (Avancé)
     public static let sip = "security.sip"
@@ -136,6 +137,9 @@ public enum MetricCatalog {
             m(MetricID.mdm, "Company management (MDM)", "Gestion par une entreprise (MDM)", .locks, .essential, judged: true,
               help: ("A Mac owned by a company or a school can be locked or wiped remotely by its organization.",
                      "Un Mac appartenant à une entreprise ou à une école peut être verrouillé ou effacé à distance par son organisation.")),
+            m(MetricID.enrollmentServers, "Apple enrollment servers", "Serveurs d'inscription Apple", .locks, .essential, judged: true,
+              help: ("Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.",
+                     "Chaque Mac demande aux serveurs d'Apple s'il appartient à une entreprise ou à une école. Les bloquer dans le fichier /etc/hosts masque cette gestion.")),
             m(MetricID.firmwarePassword, "Firmware password", "Mot de passe firmware", .locks, .essential, judged: true,
               help: ("A password set in the Mac's firmware blocks startup from another disk and recovery mode.",
                      "Un mot de passe enregistré dans le firmware bloque le démarrage sur un autre disque et le mode de récupération.")),

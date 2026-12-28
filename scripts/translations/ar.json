@@ -783,5 +783,13 @@
 "Veridis Go Website…": "موقع Veridis Go…",
 "Erase all guided test results?": "هل تريد مسح جميع نتائج الاختبارات الموجَّهة؟",
 "This model was sold under two years, and nothing on this Mac proves which one.": "بيع هذا الطراز تحت سنتين مختلفتين، ولا شيء على هذا الـ Mac يثبت أيّهما.",
-"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "تملأ 12 منطقة مرقّمة شريط Touch Bar بالكامل. المس كلًّا منها بإصبعك: تصبح خضراء هنا وعلى الشريط. تعود أزرار الصوت والسطوع وSiri بعد الاختبار."
+"12 numbered zones fill the whole Touch Bar. Touch each one with a finger: it turns green, here and on the bar. The sound, brightness and Siri buttons come back after the test.": "تملأ 12 منطقة مرقّمة شريط Touch Bar بالكامل. المس كلًّا منها بإصبعك: تصبح خضراء هنا وعلى الشريط. تعود أزرار الصوت والسطوع وSiri بعد الاختبار.",
+"Apple enrollment servers": "خوادم التسجيل لدى Apple",
+"Every Mac asks Apple's servers whether it belongs to a company or a school. Blocking them in the /etc/hosts file hides company management.": "يسأل كل Mac خوادم Apple عمّا إذا كان تابعًا لشركة أو مدرسة. حظرها في ملف ‎/etc/hosts يُخفي إدارة الشركة.",
+"The /etc/hosts file could not be read.": "تعذّرت قراءة ملف ‎/etc/hosts.",
+"No redirection in the /etc/hosts file.": "لا توجد إعادة توجيه في ملف ‎/etc/hosts.",
+"Company management can be hidden in other ways, which are not detected here.": "يمكن إخفاء إدارة الشركة بطرق أخرى لا تُكتشف هنا.",
+"The /etc/hosts file redirects {0}.": "يعيد ملف ‎/etc/hosts توجيه {0}.",
+"This can hide company management (MDM). Before buying, have the Mac erased, then connect it to the Internet in Setup Assistant: no organization should appear.": "قد يُخفي ذلك إدارة الشركة (MDM). قبل الشراء، اطلب مسح الـ Mac، ثم وصّله بالإنترنت في مساعد الإعداد: يجب ألا تظهر أي مؤسسة.",
+"Aman Check does not know yet which sensors measure the temperature of this processor.": "لا يعرف Aman Check بعدُ أي المستشعرات تقيس حرارة هذا المعالج."
 }

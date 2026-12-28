@@ -37,11 +37,11 @@ It is written for non-technical people: plain words, one status per line, and a 
 
 **Automatic analysis** (a few seconds, no password asked)
 
-- **Locks and blockers**: iCloud Activation Lock, Apple Account signed in (only the number of accounts and the Find My state, never the e-mail), company management (MDM), firmware password, System Integrity Protection, FileVault, virtual machine detection, configuration profiles, security chip. A blocker is always shown first, in red.
+- **Locks and blockers**: iCloud Activation Lock, Apple Account signed in (only the number of accounts and the Find My state, never the e-mail), company management (MDM), Apple enrollment servers blocked in `/etc/hosts`, firmware password, System Integrity Protection, FileVault, virtual machine detection, configuration profiles, security chip. A blocker is always shown first, in red.
 - **Battery**: charge cycles, current full-charge capacity compared with the original capacity, condition reported by macOS, power source, temperature.
 - **Storage**: S.M.A.R.T. health of the internal SSD, power-on hours, data written, wear, spare capacity, data errors, temperature, model and interface. Uses the engine of [Aman Disk](https://github.com/MidZai/aman_disk).
 - **Configuration**: model and release year, processor and cores, graphics, memory, storage, display, installed macOS and latest supported macOS, Wi‑Fi and Bluetooth.
-- **Sensors**: number of fans, current fan speed and processor temperature, read from the system management controller (SMC). Fanless Macs say "No fan on this model". A single temperature is never more than "needs attention".
+- **Sensors**: number of fans, current fan speed and processor temperature, read from the system management controller (SMC). The temperature is "Not available" on M3 and later for now: their sensors are not identified yet. Fanless Macs say "No fan on this model". A single temperature is never more than "needs attention".
 
 **Guided tests** (the person does them, the app records the result)
 

@@ -9,6 +9,10 @@ import CSMC
 /// Capteurs (spec §6.6) : lecture du SMC, état du capot, luminosité de l'écran intégré, écrans externes.
 /// Les décisions sont dans AmanCore (SensorAnalysis, SensorTests).
 enum SensorCollector {
+    /// Sondes du processeur à lire sur ce Mac.
+    private static let temperatureSource = CPUTemperatureSource.detect(isAppleSilicon: SystemReader.isAppleSilicon,
+                                                                       brand: SystemReader.sysctlString("machdep.cpu.brand_string"))
+
     /// Une lecture complète, hors du fil principal (quelques millisecondes).
     static func read() -> SensorReading {
         let connection = aman_smc_open()
@@ -28,21 +32,28 @@ enum SensorCollector {
             speeds.append(rpm)
         }
         var temperature: Double?
-        // Mac Intel : sondes connues, la première lisible et plausible.
-        for key in SMCValue.intelCPUTemperatureKeys {
-            if let t = value(connection, key), SMCValue.isPlausibleTemperature(t) {
-                temperature = t
-                keys.append(key)
-                break
+        if temperatureSource == .intel {
+            // Mac Intel : sondes connues, la première lisible et plausible.
+            for key in SMCValue.intelCPUTemperatureKeys {
+                if let t = value(connection, key), SMCValue.isPlausibleTemperature(t) {
+                    temperature = t
+                    keys.append(key)
+                    break
+                }
+            }
+        } else {
+            // Apple Silicon : sondes trouvées en parcourant les clés. Toutes vont dans l'export de diagnostic ;
+            // la température n'est calculée que si l'on sait lesquelles sont celles des cœurs (M1, M2).
+            let all = temperatures(connection, prefixes: SMCValue.appleSiliconDiagnosticPrefixes)
+            DiagnosticLog.shared.record("SMC temperatures", all.map { "\($0.0)=\(String(format: "%.1f", $0.1))" }.joined(separator: "\n"))
+            if temperatureSource == .appleSiliconCores {
+                let found = all.filter { $0.0.hasPrefix(SMCValue.appleSiliconCPUTemperaturePrefix) }
+                temperature = SensorAnalysis.averageTemperature(found.map(\.1))
+                if !found.isEmpty { keys.append("\(SMCValue.appleSiliconCPUTemperaturePrefix)* (\(found.count))") }
             }
         }
-        // Apple Silicon : moyenne des sondes des cœurs, trouvées en parcourant les clés.
-        if temperature == nil {
-            let found = cpuCoreTemperatures(connection)
-            temperature = SensorAnalysis.averageTemperature(found.map(\.1))
-            if !found.isEmpty { keys.append("\(SMCValue.appleSiliconCPUTemperaturePrefix)* (\(found.count))") }
-        }
         let reading = SensorReading(smcAvailable: true, fanCount: fanCount, fanSpeeds: speeds, cpuTemperature: temperature,
+                                    cpuTemperatureSource: temperatureSource,
                                     method: "AppleSMC · " + (keys.isEmpty ? "—" : keys.joined(separator: ", ")))
         DiagnosticLog.shared.log("capteurs", "ventilateurs=\(fanCount.map(String.init) ?? "?") vitesses=\(speeds) temp=\(temperature.map { String(format: "%.1f", $0) } ?? "?") [\(reading.method ?? "")]")
         return reading
@@ -70,10 +81,14 @@ enum SensorCollector {
 
         func cpuTemperature() -> Double? {
             if temperatureKeys == nil {
-                if let key = SMCValue.intelCPUTemperatureKeys.first(where: { SensorCollector.value(connection, $0).map(SMCValue.isPlausibleTemperature) == true }) {
-                    temperatureKeys = [key]
-                } else {
-                    temperatureKeys = SensorCollector.cpuCoreTemperatures(connection).map(\.0)
+                switch SensorCollector.temperatureSource {
+                case .intel:
+                    let key = SMCValue.intelCPUTemperatureKeys.first { SensorCollector.value(connection, $0).map(SMCValue.isPlausibleTemperature) == true }
+                    temperatureKeys = key.map { [$0] } ?? []
+                case .appleSiliconCores:
+                    temperatureKeys = SensorCollector.temperatures(connection, prefixes: [SMCValue.appleSiliconCPUTemperaturePrefix]).map(\.0)
+                case .unidentified:
+                    temperatureKeys = []
                 }
             }
             return SensorAnalysis.averageTemperature((temperatureKeys ?? []).compactMap { SensorCollector.value(connection, $0) })
@@ -96,7 +111,8 @@ enum SensorCollector {
         return SMCValue.decode(type: typeString, bytes: Array(bytes.prefix(Int(size))))
     }
 
-    fileprivate static func cpuCoreTemperatures(_ connection: UInt32) -> [(String, Double)] {
+    /// Sondes plausibles dont la clé commence par l'un des préfixes.
+    fileprivate static func temperatures(_ connection: UInt32, prefixes: [String]) -> [(String, Double)] {
         guard let total = value(connection, "#KEY"), total > 0, total < 10_000 else { return [] }
         var result: [(String, Double)] = []
         var key: (CChar, CChar, CChar, CChar, CChar) = (0, 0, 0, 0, 0)
@@ -106,7 +122,7 @@ enum SensorCollector {
             }
             guard status == 0 else { break }
             let name = withUnsafeBytes(of: key) { String(decoding: $0.prefix(4), as: UTF8.self) }
-            guard name.hasPrefix(SMCValue.appleSiliconCPUTemperaturePrefix), let t = value(connection, name),
+            guard prefixes.contains(where: name.hasPrefix), let t = value(connection, name),
                   SMCValue.isPlausibleTemperature(t) else { continue }
             result.append((name, t))
         }
